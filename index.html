@@ -1,17 +1,1642 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Citadel Sector Data Analyst</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f1218">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<style>body{margin:0;background:#0f1218;color:#e6e9ef;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;padding:40px;max-width:640px}code{background:#0b0e14;padding:2px 6px;border-radius:5px;color:#ffd98a}h1 span{color:#f5b942}</style>
-</head>
-<body>
-<h1>Citadel <span>Sector Data Analyst</span></h1>
-<p>Placeholder page. Run <code>python3 make_pwa.py citadel_prep_v4.html</code> with your downloaded study guide next to this repo's files, then commit the generated <code>index.html</code> and icons. See the README.</p>
-<script src="pwa.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Citadel prep v4</title><style>
+:root{--bg:#0f1218;--card:#181d27;--tx:#e6e9ef;--mut:#9aa4b5;--acc:#f5b942;--code:#0b0e14;--bd:#2a3140}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px 28px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{margin:0 0 10px;font-size:21px}h1 span{color:var(--acc)}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav button{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+#search{margin-left:auto;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);min-width:220px}
+main{max-width:1100px;margin:0 auto;padding:24px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:18px 0}
+details.card{padding:12px 18px;margin:10px 0}summary{cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+.ans{margin-top:10px;border-top:1px solid var(--bd);padding-top:10px}
+h4{margin:0 0 8px;font-size:17px}.num{background:var(--acc);color:#111;border-radius:6px;padding:1px 8px;margin-right:8px;font-size:13px;font-weight:700}
+h3{color:var(--acc);margin:30px 0 8px}
+.ask{background:#16233a;border-left:3px solid #4c8dff;padding:8px 12px;border-radius:6px;margin:6px 0 10px}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:12px 0 4px}
+pre.code,pre.out{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;white-space:pre}
+pre.small{font-size:12px;padding:8px 10px}pre.out{color:#9be39b;border-style:dashed}
+.codewrap{position:relative}.copy{position:absolute;top:8px;right:8px;background:#2a3140;color:var(--tx);border:0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px}
+.note{margin:10px 0;background:#221f12;border-left:3px solid var(--acc);padding:8px 12px;border-radius:6px;color:#e8dcae;font-size:14px}
+.formula{background:#1d2433;border-radius:8px;padding:10px 14px;font:14px ui-monospace,Menlo,monospace;color:#cfe0ff;overflow-x:auto}
+ul.steps,ol.steps{padding-left:20px;margin:4px 0}ul.steps li,ol.steps li{margin:6px 0}
+code{background:#0b0e14;border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font:13px ui-monospace,Menlo,monospace;color:#ffd98a}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}th{background:#1d2433}
+table.ft td.fm{font:13px ui-monospace,Menlo,monospace;color:#cfe0ff;min-width:200px}
+.hidden{display:none!important}button.mini{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:4px 10px;cursor:pointer}
+</style></head><body>
+<header><h1>Citadel <span>Sector Data Analyst</span> · Prep v4</h1><nav>
+<button data-t="sql">SQL (19)</button><button data-t="pd">Pandas (19)</button><button data-t="py">Python (10)</button><button class="on" data-t="math">Math (40 formulas)</button><button data-t="strat">Strategy</button><button data-t="qs">Likely questions (53)</button>
+<input id="search" placeholder="Search: window, merge, cosine…"></nav></header><main>
+<section id="sql"><h2>SQL: where does each piece go?</h2>
+<div class="note">Same schema as your tutorial (product, product_category, customer, purchase_order, order_product), with sample data I made up. Every output was produced by running the query (SQLite). NULL shows as NaN.</div>
+<h3>1. Question words → SQL clause</h3><table><tr><th>Words in the question</th><th>What to write</th></tr><tr><td>“list / show / get / which”</td><td>SELECT the columns they name</td></tr><tr><td>“from the products table”</td><td>FROM product</td></tr><tr><td>“only / where / with / greater than / equals”</td><td>WHERE (conditions on single rows)</td></tr><tr><td>“in category 1 or 2”</td><td>WHERE x IN (1, 2)</td></tr><tr><td>“between”</td><td>WHERE x BETWEEN a AND b (inclusive)</td></tr><tr><td>“contains / starts with”</td><td>WHERE x LIKE '%abc%' / 'abc%'</td></tr><tr><td>“for each / per / by”</td><td>GROUP BY that thing</td></tr><tr><td>“how many / total / average / max”</td><td>COUNT / SUM / AVG / MAX with GROUP BY</td></tr><tr><td>“only groups with more than…”</td><td>HAVING (after GROUP BY)</td></tr><tr><td>“together with its name from another table”</td><td>JOIN … ON key = key</td></tr><tr><td>“never / no / without / missing”</td><td>LEFT JOIN … WHERE right_key IS NULL, or NOT EXISTS</td></tr><tr><td>“at least one”</td><td>EXISTS, or JOIN + DISTINCT</td></tr><tr><td>“higher than average”</td><td>subquery (SELECT AVG(…)) or AVG() OVER ()</td></tr><tr><td>“top N / highest / latest per X”</td><td>ROW_NUMBER or DENSE_RANK OVER (PARTITION BY X ORDER BY …) then WHERE rank <= N</td></tr><tr><td>“compared to previous / change since last”</td><td>LAG(col) OVER (ORDER BY …)</td></tr><tr><td>“cumulative / running total”</td><td>SUM(col) OVER (ORDER BY … ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</td></tr><tr><td>“label / category / if…then”</td><td>CASE WHEN … THEN … ELSE … END</td></tr><tr><td>“sorted / highest first”</td><td>ORDER BY col DESC</td></tr><tr><td>“first 5”</td><td>LIMIT 5 (or FETCH FIRST 5 ROWS ONLY / TOP 5)</td></tr><tr><td>“remove duplicates”</td><td>DISTINCT, or ROW_NUMBER() and keep 1</td></tr></table>
+<h3>2. The skeleton to fill in</h3><pre class="code">SELECT   &lt;the columns/aggregates they want&gt;
+FROM     &lt;main table&gt; a
+JOIN     &lt;other table&gt; b ON b.key = a.key      -- only if you need columns from another table
+WHERE    &lt;filters on single rows&gt;
+GROUP BY &lt;the &quot;for each ...&quot; column&gt;           -- only with aggregates
+HAVING   &lt;filters on aggregates&gt;
+ORDER BY &lt;sort column&gt; DESC
+LIMIT    &lt;n&gt;;
+
+-- Two-step question? Put step 1 in a WITH name AS ( ... ) and select from it.</pre><pre class="code" style="margin-top:8px">Written order : SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
+Runs in order : FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT (windows) → ORDER BY → LIMIT
+Consequence   : you cannot use a SELECT alias or a window function inside WHERE. Wrap in a subquery/CTE instead.</pre>
+<h3>3. Worked examples</h3><div class="card" data-s="filter, pick columns, sort “list the products priced strictly above 100, most expensive first. output product_id, name, price.” select product_id, name, price
+from product
+where price &gt; 100
+order by price desc;"><h4><span class="num">S1</span>Filter, pick columns, sort</h4>
+<div class="ask"><b>If they ask:</b> “List the products priced strictly above 100, most expensive first. Output product_id, name, price.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>SELECT product_id, name, price</code> — The columns they want in the output, in the order they gave. No SELECT *.</li><li><code>FROM product</code> — The table the data lives in.</li><li><code>WHERE price &gt; 100</code> — A filter on single rows. “strictly above” means &gt; (not &gt;=).</li><li><code>ORDER BY price DESC</code> — “most expensive first” means DESC (biggest first). ASC is smallest first.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT product_id, name, price
+FROM product
+WHERE price &gt; 100
+ORDER BY price DESC;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> product_id        name  price
+          5 ThinkPad X1 1499.0
+          4 MacBook Air 1199.0
+          1   iPhone 15  899.0
+          2     Pixel 8  699.0
+          6  Chromebook  299.0
+          3  Galaxy A15  199.0</pre><div class="note">💡 ORDER BY always goes last (before LIMIT).</div></div><div class="card" data-s="several conditions (and, in, between, like) “phones or laptops (categories 1 and 2) priced between 200 and 900, whose name contains the letter a.” select product_id, name, price
+from product
+where product_category_id in (1, 2)
+  and price between 200 and 900
+  and name like &#x27;%a%&#x27;;"><h4><span class="num">S2</span>Several conditions (AND, IN, BETWEEN, LIKE)</h4>
+<div class="ask"><b>If they ask:</b> “Phones or laptops (categories 1 and 2) priced between 200 and 900, whose name contains the letter a.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>product_category_id IN (1, 2)</code> — Shortcut for = 1 OR = 2.</li><li><code>price BETWEEN 200 AND 900</code> — Includes 200 and 900 themselves.</li><li><code>name LIKE &#x27;%a%&#x27;</code> — % means any characters. &#x27;A%&#x27; starts with A, &#x27;%a&#x27; ends with a.</li><li><code>AND</code> — All conditions must be true. Use parentheses when mixing AND with OR.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT product_id, name, price
+FROM product
+WHERE product_category_id IN (1, 2)
+  AND price BETWEEN 200 AND 900
+  AND name LIKE &#x27;%a%&#x27;;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">Empty DataFrame
+Columns: [product_id, name, price]
+Index: []</pre></div><div class="card" data-s="count / average per group (group by) “for each category, how many products, the average price and the total stock?” select product_category_id,
+       count(*)             as nb_products,
+       round(avg(price), 2) as avg_price,
+       sum(available_stock) as total_stock
+from product
+group by product_category_id;"><h4><span class="num">S3</span>Count / average per group (GROUP BY)</h4>
+<div class="ask"><b>If they ask:</b> “For each category, how many products, the average price and the total stock?”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>GROUP BY product_category_id</code> — “for each X” in the question = GROUP BY X.</li><li><code>COUNT(*), AVG(price), SUM(available_stock)</code> — Aggregates compute one number per group.</li><li><code>AS nb_products ...</code> — Give the results readable names.</li><li><code>Rule</code> — Every column in SELECT must be in GROUP BY or inside an aggregate.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT product_category_id,
+       COUNT(*)             AS nb_products,
+       ROUND(AVG(price), 2) AS avg_price,
+       SUM(available_stock) AS total_stock
+FROM product
+GROUP BY product_category_id;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> product_category_id  nb_products  avg_price  total_stock
+                   1            3     599.00           35
+                   2            3     999.00           43
+                   3            4      34.58          340</pre></div><div class="card" data-s="filter on the aggregate (having) “only categories whose average price is above 100.” select product_category_id, round(avg(price), 2) as avg_price
+from product
+group by product_category_id
+having avg(price) &gt; 100;"><h4><span class="num">S4</span>Filter on the aggregate (HAVING)</h4>
+<div class="ask"><b>If they ask:</b> “Only categories whose average price is above 100.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>WHERE</code> — Cannot be used here: avg_price does not exist yet when WHERE runs.</li><li><code>HAVING AVG(price) &gt; 100</code> — HAVING filters AFTER grouping. It is WHERE for groups.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT product_category_id, ROUND(AVG(price), 2) AS avg_price
+FROM product
+GROUP BY product_category_id
+HAVING AVG(price) &gt; 100;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> product_category_id  avg_price
+                   1      599.0
+                   2      999.0</pre><div class="note">💡 WHERE filters rows, HAVING filters groups.</div></div><div class="card" data-s="join two tables “list each product with the name of its category.” select p.product_id, p.name as product, c.name as category
+from product p
+inner join product_category c
+        on c.product_category_id = p.product_category_id
+order by p.product_id;"><h4><span class="num">S5</span>Join two tables</h4>
+<div class="ask"><b>If they ask:</b> “List each product with the name of its category.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>FROM product p</code> — p is a short nickname (alias) for the table.</li><li><code>INNER JOIN product_category c</code> — The second table you want columns from.</li><li><code>ON c.product_category_id = p.product_category_id</code> — How rows match: foreign key = primary key. Follow the arrows in the schema diagram.</li><li><code>p.name AS product, c.name AS category</code> — Both tables have a column called name, so prefix with the alias and rename.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT p.product_id, p.name AS product, c.name AS category
+FROM product p
+INNER JOIN product_category c
+        ON c.product_category_id = p.product_category_id
+ORDER BY p.product_id;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> product_id     product    category
+          1   iPhone 15      Phones
+          2     Pixel 8      Phones
+          3  Galaxy A15      Phones
+          4 MacBook Air     Laptops
+          5 ThinkPad X1     Laptops
+          6  Chromebook     Laptops
+          7   USB Cable Accessories
+          8     Charger Accessories
+          9     Earbuds Accessories
+         10        Case Accessories</pre><div class="note">💡 INNER JOIN keeps only rows that match on both sides.</div></div><div class="card" data-s="find what has no match (left join + is null) “which customers have never placed an order?” select c.customer_id, c.firstname, c.lastname
+from customer c
+left outer join purchase_order o
+             on o.customer_id = c.customer_id
+where o.order_id is null;"><h4><span class="num">S6</span>Find what has NO match (LEFT JOIN + IS NULL)</h4>
+<div class="ask"><b>If they ask:</b> “Which customers have never placed an order?”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>FROM customer c</code> — Start from the table where you want to keep EVERY row.</li><li><code>LEFT OUTER JOIN purchase_order o ON ...</code> — Keeps all customers even when no order matches. Missing matches become NULL.</li><li><code>WHERE o.order_id IS NULL</code> — Keep only customers whose match is NULL, so they have no order.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT c.customer_id, c.firstname, c.lastname
+FROM customer c
+LEFT OUTER JOIN purchase_order o
+             ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> customer_id firstname lastname
+           5      Ines   Moreau
+           6      Noah  Laurent</pre><div class="note">💡 “never”, “no”, “without”, “missing” usually mean LEFT JOIN + IS NULL (or NOT EXISTS).</div></div><div class="card" data-s="join 4 tables and add up (total spent per customer) “total amount spent by each customer, biggest spender first. include customers who spent nothing.” select c.customer_id, c.firstname,
+       coalesce(sum(p.price), 0) as total_spent
+from customer c
+left outer join purchase_order o on o.customer_id = c.customer_id
+left outer join order_product op on op.order_id = o.order_id
+left outer join product p        on p.product_id = op.product_id
+group by c.customer_id, c.firstname
+order by total_spent desc;"><h4><span class="num">S7</span>Join 4 tables and add up (total spent per customer)</h4>
+<div class="ask"><b>If they ask:</b> “Total amount spent by each customer, biggest spender first. Include customers who spent nothing.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>customer → purchase_order</code> — A customer has orders.</li><li><code>→ order_product</code> — An order has lines (which products).</li><li><code>→ product</code> — A product has a price.</li><li><code>LEFT OUTER JOIN everywhere</code> — Customers with no orders must still appear.</li><li><code>COALESCE(SUM(p.price), 0)</code> — SUM of nothing is NULL. COALESCE turns NULL into 0.</li><li><code>GROUP BY customer columns</code> — One row per customer.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT c.customer_id, c.firstname,
+       COALESCE(SUM(p.price), 0) AS total_spent
+FROM customer c
+LEFT OUTER JOIN purchase_order o ON o.customer_id = c.customer_id
+LEFT OUTER JOIN order_product op ON op.order_id = o.order_id
+LEFT OUTER JOIN product p        ON p.product_id = op.product_id
+GROUP BY c.customer_id, c.firstname
+ORDER BY total_spent DESC;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> customer_id firstname  total_spent
+           1      Emma       2107.9
+           3     Chloe       1926.4
+           2     Lucas       1657.3
+           4      Hugo        199.0
+           5      Ines          0.0
+           6      Noah          0.0</pre><div class="note">💡 Trace the path along the arrows of the schema diagram. Each arrow is one JOIN.</div></div><div class="card" data-s="compare to an average (subquery) “products more expensive than the average product.” select product_id, name, price
+from product
+where price &gt; (select avg(price) from product)
+order by price desc;"><h4><span class="num">S8</span>Compare to an average (subquery)</h4>
+<div class="ask"><b>If they ask:</b> “Products more expensive than the average product.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>(SELECT AVG(price) FROM product)</code> — A small query inside brackets that returns one number.</li><li><code>WHERE price &gt; (...)</code> — Compare each row to that number.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT product_id, name, price
+FROM product
+WHERE price &gt; (SELECT AVG(price) FROM product)
+ORDER BY price DESC;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> product_id        name  price
+          5 ThinkPad X1 1499.0
+          4 MacBook Air 1199.0
+          1   iPhone 15  899.0
+          2     Pixel 8  699.0</pre><div class="note">💡 You cannot write WHERE price &gt; AVG(price) directly.</div></div><div class="card" data-s="compare to the group average (window function) “products priced above the average price of their own category.” select product_id, name, price, round(cat_avg, 2) as cat_avg
+from (
+    select product_id, name, price,
+           avg(price) over (partition by product_category_id) as cat_avg
+    from product
+) t
+where price &gt; cat_avg;"><h4><span class="num">S9</span>Compare to the group average (window function)</h4>
+<div class="ask"><b>If they ask:</b> “Products priced above the average price of their own category.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>AVG(price) OVER (PARTITION BY product_category_id)</code> — Average per category WITHOUT collapsing rows. Every product keeps its row and gets its category average next to it.</li><li><code>Wrapped in a subquery (FROM ( ... ) t)</code> — You cannot filter on a window result in the same WHERE, so wrap it and filter outside.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT product_id, name, price, ROUND(cat_avg, 2) AS cat_avg
+FROM (
+    SELECT product_id, name, price,
+           AVG(price) OVER (PARTITION BY product_category_id) AS cat_avg
+    FROM product
+) t
+WHERE price &gt; cat_avg;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> product_id        name  price  cat_avg
+          1   iPhone 15  899.0   599.00
+          2     Pixel 8  699.0   599.00
+          4 MacBook Air 1199.0   999.00
+          5 ThinkPad X1 1499.0   999.00
+          9     Earbuds   79.0    34.58</pre><div class="note">💡 GROUP BY shrinks rows. OVER (PARTITION BY) keeps rows and adds a column.</div></div><div class="card" data-s="step by step with a cte (with) “customers who spent more than the average customer.” with spend as (
+    select o.customer_id, sum(p.price) as total
+    from purchase_order o
+    inner join order_product op on op.order_id = o.order_id
+    inner join product p        on p.product_id = op.product_id
+    group by o.customer_id
+)
+select customer_id, round(total, 2) as total
+from spend
+where total &gt; (select avg(total) from spend)
+order by total desc;"><h4><span class="num">S10</span>Step by step with a CTE (WITH)</h4>
+<div class="ask"><b>If they ask:</b> “Customers who spent more than the average customer.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>WITH spend AS ( ... )</code> — Step 1: build a small named table of spend per customer.</li><li><code>SELECT ... FROM spend</code> — Step 2: query that table like any other.</li><li><code>(SELECT AVG(total) FROM spend)</code> — Reuse step 1 for the average.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">WITH spend AS (
+    SELECT o.customer_id, SUM(p.price) AS total
+    FROM purchase_order o
+    INNER JOIN order_product op ON op.order_id = o.order_id
+    INNER JOIN product p        ON p.product_id = op.product_id
+    GROUP BY o.customer_id
+)
+SELECT customer_id, ROUND(total, 2) AS total
+FROM spend
+WHERE total &gt; (SELECT AVG(total) FROM spend)
+ORDER BY total DESC;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> customer_id  total
+           1 2107.9
+           3 1926.4
+           2 1657.3</pre><div class="note">💡 When a question needs two steps, use a CTE. It also shows your thinking.</div></div><div class="card" data-s="if / else (case when) “label each product cheap (&lt;50), mid (50-500) or premium (&gt;500) and count them.” select tier, count(*) as nb
+from (
+    select case when price &lt; 50   then &#x27;cheap&#x27;
+                when price &lt;= 500 then &#x27;mid&#x27;
+                else &#x27;premium&#x27; end as tier
+    from product
+) t
+group by tier;"><h4><span class="num">S11</span>If / else (CASE WHEN)</h4>
+<div class="ask"><b>If they ask:</b> “Label each product cheap (&lt;50), mid (50-500) or premium (&gt;500) and count them.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>CASE WHEN ... THEN ... ELSE ... END</code> — SQL&#x27;s if / elif / else. The first true branch wins.</li><li><code>GROUP BY tier (via subquery)</code> — Compute the label first, then group by it.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT tier, COUNT(*) AS nb
+FROM (
+    SELECT CASE WHEN price &lt; 50   THEN &#x27;cheap&#x27;
+                WHEN price &lt;= 500 THEN &#x27;mid&#x27;
+                ELSE &#x27;premium&#x27; END AS tier
+    FROM product
+) t
+GROUP BY tier;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">   tier  nb
+  cheap   3
+    mid   3
+premium   4</pre></div><div class="card" data-s="latest row per group (row_number) “for each customer, show their most recent order.” select customer_id, order_id, date
+from (
+    select customer_id, order_id, date,
+           row_number() over (partition by customer_id
+                              order by date desc) as rn
+    from purchase_order
+) t
+where rn = 1;"><h4><span class="num">S12</span>Latest row per group (ROW_NUMBER)</h4>
+<div class="ask"><b>If they ask:</b> “For each customer, show their most recent order.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>ROW_NUMBER() OVER (...)</code> — Numbers rows 1, 2, 3 inside each group.</li><li><code>PARTITION BY customer_id</code> — Restart the numbering for each customer.</li><li><code>ORDER BY date DESC</code> — Newest gets number 1.</li><li><code>WHERE rn = 1</code> — Keep only the newest, in the outer query.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT customer_id, order_id, date
+FROM (
+    SELECT customer_id, order_id, date,
+           ROW_NUMBER() OVER (PARTITION BY customer_id
+                              ORDER BY date DESC) AS rn
+    FROM purchase_order
+) t
+WHERE rn = 1;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> customer_id  order_id       date
+           1         2 2026-02-10
+           2         8 2026-03-18
+           3         6 2026-03-05
+           4         7 2026-03-10</pre><div class="note">💡 “latest / first / top N per X” means ROW_NUMBER or DENSE_RANK with PARTITION BY X.</div></div><div class="card" data-s="top n per group (dense_rank) “the 2 most expensive products in each category.” select product_category_id, name, price
+from (
+    select product_category_id, name, price,
+           dense_rank() over (partition by product_category_id
+                              order by price desc) as rnk
+    from product
+) t
+where rnk &lt;= 2
+order by product_category_id, price desc;"><h4><span class="num">S13</span>Top N per group (DENSE_RANK)</h4>
+<div class="ask"><b>If they ask:</b> “The 2 most expensive products in each category.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>DENSE_RANK() OVER (PARTITION BY category ORDER BY price DESC)</code> — Ranks inside each category. Ties share a rank and no numbers are skipped.</li><li><code>WHERE rnk &lt;= 2</code> — Keep ranks 1 and 2.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT product_category_id, name, price
+FROM (
+    SELECT product_category_id, name, price,
+           DENSE_RANK() OVER (PARTITION BY product_category_id
+                              ORDER BY price DESC) AS rnk
+    FROM product
+) t
+WHERE rnk &lt;= 2
+ORDER BY product_category_id, price DESC;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> product_category_id        name  price
+                   1   iPhone 15  899.0
+                   1     Pixel 8  699.0
+                   2 ThinkPad X1 1499.0
+                   2 MacBook Air 1199.0
+                   3     Earbuds   79.0
+                   3     Charger   29.9</pre><div class="note">💡 ROW_NUMBER: 1,2,3,4. RANK: 1,1,3,4. DENSE_RANK: 1,1,2,3.</div></div><div class="card" data-s="compare with the previous row (lag) “monthly revenue and its change versus the previous month.” with monthly as (
+    select strftime(&#x27;%y-%m&#x27;, o.date) as month, sum(p.price) as revenue
+    from purchase_order o
+    inner join order_product op on op.order_id = o.order_id
+    inner join product p        on p.product_id = op.product_id
+    group by strftime(&#x27;%y-%m&#x27;, o.date)
+)
+select month,
+       round(revenue, 2) as revenue,
+       round(lag(revenue) over (order by month), 2) as prev_month,
+       round(revenue - lag(revenue) over (order by month), 2) as change
+from monthly
+order by month;"><h4><span class="num">S14</span>Compare with the previous row (LAG)</h4>
+<div class="ask"><b>If they ask:</b> “Monthly revenue and its change versus the previous month.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>strftime(&#x27;%Y-%m&#x27;, date)</code> — Turns a date into &#x27;year-month&#x27;. (Other databases: EXTRACT or DATE_TRUNC.)</li><li><code>monthly CTE</code> — First compute revenue per month.</li><li><code>LAG(revenue) OVER (ORDER BY month)</code> — The revenue from the row before. The first month has none (NULL).</li><li><code>revenue - LAG(...)</code> — Change = this month minus last month.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">WITH monthly AS (
+    SELECT strftime(&#x27;%Y-%m&#x27;, o.date) AS month, SUM(p.price) AS revenue
+    FROM purchase_order o
+    INNER JOIN order_product op ON op.order_id = o.order_id
+    INNER JOIN product p        ON p.product_id = op.product_id
+    GROUP BY strftime(&#x27;%Y-%m&#x27;, o.date)
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(LAG(revenue) OVER (ORDER BY month), 2) AS prev_month,
+       ROUND(revenue - LAG(revenue) OVER (ORDER BY month), 2) AS change
+FROM monthly
+ORDER BY month;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">  month  revenue  prev_month  change
+2026-01   1637.8         NaN     NaN
+2026-02   3016.5      1637.8  1378.7
+2026-03   1236.3      3016.5 -1780.2</pre><div class="note">💡 LEAD is the same but looks at the NEXT row.</div></div><div class="card" data-s="running total (cumulative) “cumulative revenue month by month.” with monthly as (
+    select strftime(&#x27;%y-%m&#x27;, o.date) as month, sum(p.price) as revenue
+    from purchase_order o
+    inner join order_product op on op.order_id = o.order_id
+    inner join product p        on p.product_id = op.product_id
+    group by strftime(&#x27;%y-%m&#x27;, o.date)
+)
+select month, round(revenue, 2) as revenue,
+       round(sum(revenue) over (order by month
+             rows between unbounded preceding and current row), 2) as cumulative
+from monthly;"><h4><span class="num">S15</span>Running total (cumulative)</h4>
+<div class="ask"><b>If they ask:</b> “Cumulative revenue month by month.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>SUM(revenue) OVER (ORDER BY month ...)</code> — A sum that grows row by row.</li><li><code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> — From the first row up to this one. Always write it explicitly.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">WITH monthly AS (
+    SELECT strftime(&#x27;%Y-%m&#x27;, o.date) AS month, SUM(p.price) AS revenue
+    FROM purchase_order o
+    INNER JOIN order_product op ON op.order_id = o.order_id
+    INNER JOIN product p        ON p.product_id = op.product_id
+    GROUP BY strftime(&#x27;%Y-%m&#x27;, o.date)
+)
+SELECT month, ROUND(revenue, 2) AS revenue,
+       ROUND(SUM(revenue) OVER (ORDER BY month
+             ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS cumulative
+FROM monthly;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">  month  revenue  cumulative
+2026-01   1637.8      1637.8
+2026-02   3016.5      4654.3
+2026-03   1236.3      5890.6</pre><div class="note">💡 Moving average: ROWS BETWEEN 2 PRECEDING AND CURRENT ROW and AVG instead of SUM.</div></div><div class="card" data-s="share of total (percentage) “each category&#x27;s share of the total stock, in percent.” select product_category_id,
+       sum(available_stock) as stock,
+       round(100.0 * sum(available_stock) / sum(sum(available_stock)) over (), 1) as pct
+from product
+group by product_category_id;"><h4><span class="num">S16</span>Share of total (percentage)</h4>
+<div class="ask"><b>If they ask:</b> “Each category&#x27;s share of the total stock, in percent.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>SUM(SUM(available_stock)) OVER ()</code> — The inner SUM is per category. The outer SUM OVER () adds all categories together.</li><li><code>100.0 *</code> — The .0 forces decimal division.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT product_category_id,
+       SUM(available_stock) AS stock,
+       ROUND(100.0 * SUM(available_stock) / SUM(SUM(available_stock)) OVER (), 1) AS pct
+FROM product
+GROUP BY product_category_id;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> product_category_id  stock  pct
+                   1     35  8.4
+                   2     43 10.3
+                   3    340 81.3</pre></div><div class="card" data-s="“at least one” (exists) “customers who bought at least one product costing more than 1000.” select c.customer_id, c.firstname
+from customer c
+where exists (select 1
+              from purchase_order o
+              inner join order_product op on op.order_id = o.order_id
+              inner join product p        on p.product_id = op.product_id
+              where o.customer_id = c.customer_id
+                and p.price &gt; 1000);"><h4><span class="num">S17</span>“At least one” (EXISTS)</h4>
+<div class="ask"><b>If they ask:</b> “Customers who bought at least one product costing more than 1000.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>EXISTS (SELECT 1 ...)</code> — True when the inner query finds at least one row.</li><li><code>WHERE o.customer_id = c.customer_id</code> — Links the inner query to the current customer (correlated subquery).</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT c.customer_id, c.firstname
+FROM customer c
+WHERE EXISTS (SELECT 1
+              FROM purchase_order o
+              INNER JOIN order_product op ON op.order_id = o.order_id
+              INNER JOIN product p        ON p.product_id = op.product_id
+              WHERE o.customer_id = c.customer_id
+                AND p.price &gt; 1000);</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> customer_id firstname
+           1      Emma
+           3     Chloe</pre><div class="note">💡 NOT EXISTS gives the opposite.</div></div><div class="card" data-s="combine two result lists (union) “cities of customers who registered before march 2025, together with the cities of lyon customers, without repeats.” select city from customer where register_date &lt; &#x27;2025-03-01&#x27;
+union
+select city from customer where city = &#x27;lyon&#x27;;"><h4><span class="num">S18</span>Combine two result lists (UNION)</h4>
+<div class="ask"><b>If they ask:</b> “Cities of customers who registered before March 2025, together with the cities of Lyon customers, without repeats.”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>UNION</code> — Stacks two results and removes duplicates. UNION ALL keeps duplicates.</li><li><code>Rule</code> — Both SELECTs need the same number of columns of compatible types.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT city FROM customer WHERE register_date &lt; &#x27;2025-03-01&#x27;
+UNION
+SELECT city FROM customer WHERE city = &#x27;Lyon&#x27;;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> city
+Cergy
+ Lyon
+Paris</pre><div class="note">💡 EXCEPT = in the first but not the second. INTERSECT = in both.</div></div><div class="card" data-s="fill missing values (coalesce, null) “how many products have no description?” select count(*) as total,
+       count(description) as with_description,
+       count(*) - count(description) as missing
+from product;"><h4><span class="num">S19</span>Fill missing values (COALESCE, NULL)</h4>
+<div class="ask"><b>If they ask:</b> “How many products have no description?”</div><div class="lbl">Where each piece goes</div><ul class="steps"><li><code>description IS NULL</code> — The only way to test for NULL. = NULL never works.</li><li><code>COUNT(*) vs COUNT(description)</code> — COUNT(column) ignores NULLs, so the difference is the number of missing values.</li><li><code>COALESCE(description, &#x27;none&#x27;)</code> — Returns the first non-NULL value.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT COUNT(*) AS total,
+       COUNT(description) AS with_description,
+       COUNT(*) - COUNT(description) AS missing
+FROM product;</pre></div>
+<div class="lbl">Output you should get</div><pre class="out"> total  with_description  missing
+    10                 7        3</pre></div></section>
+<section id="pd"><h2>Pandas, explained from zero</h2>
+<div class="card"><h4>Pandas in 6 ideas</h4><ul class="steps">
+<li><b>DataFrame</b> = a table (rows × columns). <b>Series</b> = one column. <code>df['price']</code> is a Series, <code>df[['name','price']]</code> is a DataFrame.</li>
+<li><b>Vectorised</b>: <code>df['price'] * 2</code> works on every row at once. Don't write for-loops over rows.</li>
+<li><b>Mask</b>: <code>df['price'] &gt; 100</code> gives True/False per row. <code>df[mask]</code> keeps the True rows. Combine with <code>&amp;</code> <code>|</code> <code>~</code>, each in parentheses.</li>
+<li><b>Index</b>: the row labels on the left. After sorting or grouping they can look odd, so call <code>.reset_index(drop=True)</code> or <code>.reset_index()</code>.</li>
+<li><b>Chaining</b>: functions return a new table, so you can write <code>df.groupby(...).agg(...).sort_values(...).reset_index()</code> step by step. Nothing changes the original unless you assign it back.</li>
+<li><b>axis</b>: 0 = down the rows (per column), 1 = across columns (per row).</li></ul></div>
+<h3>If they ask… do this</h3>
+<table><tr><th>Question</th><th>Pandas</th></tr><tr><td>Look at the data</td><td><code>df.head()  df.shape  df.dtypes  df.describe()  df.isna().sum()</code></td></tr><tr><td>Keep rows meeting a condition</td><td><code>df[(df.a &gt; 1) &amp; (df.b == &#x27;x&#x27;)]</code></td></tr><tr><td>Pick columns</td><td><code>df[[&#x27;a&#x27;,&#x27;b&#x27;]]</code></td></tr><tr><td>Sort / top N</td><td><code>df.sort_values(&#x27;a&#x27;, ascending=False).head(3)</code></td></tr><tr><td>New column</td><td><code>df[&#x27;c&#x27;] = df[&#x27;a&#x27;] * df[&#x27;b&#x27;]</code></td></tr><tr><td>If / else column</td><td><code>np.where(df.a &gt; 1, &#x27;big&#x27;, &#x27;small&#x27;)</code></td></tr><tr><td>Per group totals (GROUP BY)</td><td><code>df.groupby(&#x27;g&#x27;).agg(total=(&#x27;a&#x27;,&#x27;sum&#x27;))</code></td></tr><tr><td>Group value on every row (window)</td><td><code>df.groupby(&#x27;g&#x27;)[&#x27;a&#x27;].transform(&#x27;mean&#x27;)</code></td></tr><tr><td>Join</td><td><code>df1.merge(df2, on=&#x27;key&#x27;, how=&#x27;left&#x27;)</code></td></tr><tr><td>Stack tables</td><td><code>pd.concat([df1, df2])</code></td></tr><tr><td>Missing values</td><td><code>isna()  fillna(x)  dropna()  ffill()</code></td></tr><tr><td>Duplicates</td><td><code>drop_duplicates()  duplicated()</code></td></tr><tr><td>Dates</td><td><code>pd.to_datetime(col)  col.dt.month  col.dt.to_period(&#x27;M&#x27;)</code></td></tr><tr><td>Previous row / change</td><td><code>shift(1)  diff()  pct_change()</code></td></tr><tr><td>Running total / moving average</td><td><code>cumsum()  rolling(3).mean()</code></td></tr><tr><td>Rank</td><td><code>groupby(&#x27;g&#x27;)[&#x27;a&#x27;].rank(method=&#x27;dense&#x27;, ascending=False)</code></td></tr><tr><td>Excel-style pivot</td><td><code>pivot_table(index=, columns=, values=, aggfunc=)</code></td></tr><tr><td>Correlation</td><td><code>df[&#x27;a&#x27;].corr(df[&#x27;b&#x27;])  df.corr()</code></td></tr></table>
+<h3>SQL → pandas translation</h3>
+<table><tr><th>SQL</th><th>Pandas</th></tr><tr><td>WHERE</td><td><code>df[mask]</code></td></tr><tr><td>GROUP BY + SUM/AVG</td><td><code>groupby().agg()</code></td></tr><tr><td>HAVING</td><td>filter the grouped result with a mask</td></tr><tr><td>JOIN</td><td><code>merge</code></td></tr><tr><td>ORDER BY</td><td><code>sort_values</code></td></tr><tr><td>LIMIT</td><td><code>head()</code></td></tr><tr><td>CASE WHEN</td><td><code>np.where / pd.cut</code></td></tr><tr><td>OVER (PARTITION BY)</td><td><code>groupby().transform()</code></td></tr><tr><td>LAG</td><td><code>shift(1)</code></td></tr><tr><td>running SUM</td><td><code>cumsum()</code></td></tr><tr><td>ROW_NUMBER/RANK</td><td><code>rank() or sort + groupby().head(n)</code></td></tr><tr><td>DISTINCT</td><td><code>drop_duplicates / unique</code></td></tr><tr><td>COALESCE</td><td><code>fillna</code></td></tr></table>
+<h3>Common errors</h3><ul class="steps">
+<li><code>and / or</code> → use <code>&amp; |</code> with parentheses.</li><li><code>KeyError</code> → wrong column name. Check <code>df.columns</code>.</li>
+<li>Numbers stored as text → <code>pd.to_numeric(col, errors='coerce')</code>.</li><li>Row count changed after merge → the key is not unique.</li>
+<li><code>SettingWithCopyWarning</code> → use <code>.copy()</code> or <code>df.loc[mask, 'col'] = value</code>.</li></ul><h3>Worked examples (run #0 first, they build on each other)</h3><div class="card" data-s="0. load the data “you are given two tables.” (everything below uses these.) import pandas as pd
+import numpy as np
+
+products = pd.dataframe({
+    &#x27;product_id&#x27;: [1, 2, 3, 4, 5, 6, 7],
+    &#x27;category&#x27;:   [&#x27;phone&#x27;, &#x27;phone&#x27;, &#x27;laptop&#x27;, &#x27;laptop&#x27;, &#x27;acc&#x27;, &#x27;acc&#x27;, &#x27;acc&#x27;],
+    &#x27;name&#x27;:       [&#x27;iphone&#x27;, &#x27;pixel&#x27;, &#x27;macbook&#x27;, &#x27;thinkpad&#x27;, &#x27;cable&#x27;, &#x27;charger&#x27;, &#x27;case&#x27;],
+    &#x27;price&#x27;:      [899.0, 699.0, 1199.0, 1499.0, 9.9, 29.9, np.nan],
+    &#x27;stock&#x27;:      [20, 15, 8, 5, 200, 80, 60]})
+
+orders = pd.dataframe({
+    &#x27;order_id&#x27;:   [1, 2, 3, 4, 5, 6],
+    &#x27;customer&#x27;:   [&#x27;emma&#x27;, &#x27;emma&#x27;, &#x27;lucas&#x27;, &#x27;chloe&#x27;, &#x27;chloe&#x27;, &#x27;hugo&#x27;],
+    &#x27;product_id&#x27;: [1, 3, 2, 5, 6, 1],
+    &#x27;qty&#x27;:        [1, 1, 2, 3, 1, 1],
+    &#x27;date&#x27;: pd.to_datetime([&#x27;2026-01-05&#x27;, &#x27;2026-02-10&#x27;, &#x27;2026-01-15&#x27;,
+                            &#x27;2026-02-02&#x27;, &#x27;2026-02-20&#x27;, &#x27;2026-03-10&#x27;])})
+print(products)
+print(orders)"><h4><span class="num">P1</span>0. Load the data</h4>
+<div class="ask"><b>If they ask:</b> “You are given two tables.” (Everything below uses these.)</div><div class="lbl">What each line does</div><ul class="steps"><li><code>pd.DataFrame({...})</code> — A DataFrame is a table. You build it from a dictionary: key = column name, list = column values. In the test they usually give you df already, or use pd.read_csv(&#x27;file.csv&#x27;).</li><li><code>pd.to_datetime</code> — Converts text dates into real dates so you can do .dt.month, sorting, etc.</li><li><code>print(df)</code> — Always look at your data first.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import pandas as pd
+import numpy as np
+
+products = pd.DataFrame({
+    &#x27;product_id&#x27;: [1, 2, 3, 4, 5, 6, 7],
+    &#x27;category&#x27;:   [&#x27;Phone&#x27;, &#x27;Phone&#x27;, &#x27;Laptop&#x27;, &#x27;Laptop&#x27;, &#x27;Acc&#x27;, &#x27;Acc&#x27;, &#x27;Acc&#x27;],
+    &#x27;name&#x27;:       [&#x27;iPhone&#x27;, &#x27;Pixel&#x27;, &#x27;MacBook&#x27;, &#x27;ThinkPad&#x27;, &#x27;Cable&#x27;, &#x27;Charger&#x27;, &#x27;Case&#x27;],
+    &#x27;price&#x27;:      [899.0, 699.0, 1199.0, 1499.0, 9.9, 29.9, np.nan],
+    &#x27;stock&#x27;:      [20, 15, 8, 5, 200, 80, 60]})
+
+orders = pd.DataFrame({
+    &#x27;order_id&#x27;:   [1, 2, 3, 4, 5, 6],
+    &#x27;customer&#x27;:   [&#x27;Emma&#x27;, &#x27;Emma&#x27;, &#x27;Lucas&#x27;, &#x27;Chloe&#x27;, &#x27;Chloe&#x27;, &#x27;Hugo&#x27;],
+    &#x27;product_id&#x27;: [1, 3, 2, 5, 6, 1],
+    &#x27;qty&#x27;:        [1, 1, 2, 3, 1, 1],
+    &#x27;date&#x27;: pd.to_datetime([&#x27;2026-01-05&#x27;, &#x27;2026-02-10&#x27;, &#x27;2026-01-15&#x27;,
+                            &#x27;2026-02-02&#x27;, &#x27;2026-02-20&#x27;, &#x27;2026-03-10&#x27;])})
+print(products)
+print(orders)</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">   product_id category      name   price  stock
+0           1    Phone    iPhone   899.0     20
+1           2    Phone     Pixel   699.0     15
+2           3   Laptop   MacBook  1199.0      8
+3           4   Laptop  ThinkPad  1499.0      5
+4           5      Acc     Cable     9.9    200
+5           6      Acc   Charger    29.9     80
+6           7      Acc      Case     NaN     60
+   order_id customer  product_id  qty       date
+0         1     Emma           1    1 2026-01-05
+1         2     Emma           3    1 2026-02-10
+2         3    Lucas           2    2 2026-01-15
+3         4    Chloe           5    3 2026-02-02
+4         5    Chloe           6    1 2026-02-20
+5         6     Hugo           1    1 2026-03-10</pre><div class="note">💡 Rows are numbered 0,1,2... on the left: that is the index. NaN means missing.</div></div><div class="card" data-s="1. look at the data first “explore the dataset.” / “how many missing values are there?” print(products.shape)
+print(products.dtypes)
+print(products.isna().sum())
+print(products.describe())
+print(products[&#x27;category&#x27;].value_counts())"><h4><span class="num">P2</span>1. Look at the data first</h4>
+<div class="ask"><b>If they ask:</b> “Explore the dataset.” / “How many missing values are there?”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>df.shape</code> — (rows, columns).</li><li><code>df.dtypes</code> — Type of each column: int64, float64, object (text), datetime64.</li><li><code>df.isna().sum()</code> — isna() marks missing cells True/False. sum() counts the Trues per column.</li><li><code>df.describe()</code> — Count, mean, std, min, quartiles, max for numeric columns.</li><li><code>df[&#x27;category&#x27;].value_counts()</code> — How many times each value appears.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">print(products.shape)
+print(products.dtypes)
+print(products.isna().sum())
+print(products.describe())
+print(products[&#x27;category&#x27;].value_counts())</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">(7, 5)
+product_id      int64
+category       object
+name           object
+price         float64
+stock           int64
+dtype: object
+product_id    0
+category      0
+name          0
+price         1
+stock         0
+dtype: int64
+       product_id        price       stock
+count    7.000000     6.000000    7.000000
+mean     4.000000   722.633333   55.428571
+std      2.160247   608.145116   69.770713
+min      1.000000     9.900000    5.000000
+25%      2.500000   197.175000   11.500000
+50%      4.000000   799.000000   20.000000
+75%      5.500000  1124.000000   70.000000
+max      7.000000  1499.000000  200.000000
+category
+Acc       3
+Phone     2
+Laptop    2
+Name: count, dtype: int64</pre><div class="note">💡 Do this first on any dataset and say what you see in a comment.</div></div><div class="card" data-s="2. filter rows “products costing more than 100 and in stock.” (= sql where) mask = (products[&#x27;price&#x27;] &gt; 100) &amp; (products[&#x27;stock&#x27;] &gt; 0)
+print(mask)
+print(products[mask][[&#x27;name&#x27;, &#x27;price&#x27;]])
+
+print(products[products[&#x27;category&#x27;].isin([&#x27;phone&#x27;, &#x27;laptop&#x27;])])
+print(products[products[&#x27;name&#x27;].str.contains(&#x27;a&#x27;, case=false)])
+print(products.query(&quot;price &gt; 100 and stock &gt; 0&quot;))"><h4><span class="num">P3</span>2. Filter rows</h4>
+<div class="ask"><b>If they ask:</b> “Products costing more than 100 and in stock.” (= SQL WHERE)</div><div class="lbl">What each line does</div><ul class="steps"><li><code>products[&#x27;price&#x27;] &gt; 100</code> — Makes a column of True/False (a mask), one value per row.</li><li><code>(a) &amp; (b)</code> — Combine masks with &amp; (and), | (or), ~ (not). Each condition needs its own parentheses. Do NOT use and / or.</li><li><code>products[mask]</code> — Keeps only the rows where the mask is True.</li><li><code>[[&#x27;name&#x27;,&#x27;price&#x27;]]</code> — Double brackets pick several columns.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">mask = (products[&#x27;price&#x27;] &gt; 100) &amp; (products[&#x27;stock&#x27;] &gt; 0)
+print(mask)
+print(products[mask][[&#x27;name&#x27;, &#x27;price&#x27;]])
+
+print(products[products[&#x27;category&#x27;].isin([&#x27;Phone&#x27;, &#x27;Laptop&#x27;])])
+print(products[products[&#x27;name&#x27;].str.contains(&#x27;a&#x27;, case=False)])
+print(products.query(&quot;price &gt; 100 and stock &gt; 0&quot;))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">0     True
+1     True
+2     True
+3     True
+4    False
+5    False
+6    False
+dtype: bool
+       name   price
+0    iPhone   899.0
+1     Pixel   699.0
+2   MacBook  1199.0
+3  ThinkPad  1499.0
+   product_id category      name   price  stock
+0           1    Phone    iPhone   899.0     20
+1           2    Phone     Pixel   699.0     15
+2           3   Laptop   MacBook  1199.0      8
+3           4   Laptop  ThinkPad  1499.0      5
+   product_id category      name   price  stock
+2           3   Laptop   MacBook  1199.0      8
+3           4   Laptop  ThinkPad  1499.0      5
+4           5      Acc     Cable     9.9    200
+5           6      Acc   Charger    29.9     80
+6           7      Acc      Case     NaN     60
+   product_id category      name   price  stock
+0           1    Phone    iPhone   899.0     20
+1           2    Phone     Pixel   699.0     15
+2           3   Laptop   MacBook  1199.0      8
+3           4   Laptop  ThinkPad  1499.0      5</pre></div><div class="card" data-s="3. sort and top n “the 3 most expensive products.” (= order by ... limit) top3 = products.sort_values(&#x27;price&#x27;, ascending=false).head(3).reset_index(drop=true)
+print(top3)
+print(products.nlargest(3, &#x27;price&#x27;)[[&#x27;name&#x27;, &#x27;price&#x27;]])"><h4><span class="num">P4</span>3. Sort and top N</h4>
+<div class="ask"><b>If they ask:</b> “The 3 most expensive products.” (= ORDER BY ... LIMIT)</div><div class="lbl">What each line does</div><ul class="steps"><li><code>sort_values(&#x27;price&#x27;, ascending=False)</code> — Biggest first.</li><li><code>head(3)</code> — First 3 rows.</li><li><code>nlargest(3,&#x27;price&#x27;)</code> — Shortcut that does both.</li><li><code>reset_index(drop=True)</code> — Renumber the rows 0,1,2 after sorting and throw the old numbers away.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">top3 = products.sort_values(&#x27;price&#x27;, ascending=False).head(3).reset_index(drop=True)
+print(top3)
+print(products.nlargest(3, &#x27;price&#x27;)[[&#x27;name&#x27;, &#x27;price&#x27;]])</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">   product_id category      name   price  stock
+0           4   Laptop  ThinkPad  1499.0      5
+1           3   Laptop   MacBook  1199.0      8
+2           1    Phone    iPhone   899.0     20
+       name   price
+3  ThinkPad  1499.0
+2   MacBook  1199.0
+0    iPhone   899.0</pre></div><div class="card" data-s="4. create a new column “add the stock value (price × stock) and a flag expensive / cheap.” df = products.copy()
+df[&#x27;stock_value&#x27;] = df[&#x27;price&#x27;] * df[&#x27;stock&#x27;]
+df[&#x27;segment&#x27;] = np.where(df[&#x27;price&#x27;] &gt; 100, &#x27;expensive&#x27;, &#x27;cheap&#x27;)
+df[&#x27;tier&#x27;] = pd.cut(df[&#x27;price&#x27;], bins=[0, 50, 1000, np.inf], labels=[&#x27;low&#x27;, &#x27;mid&#x27;, &#x27;high&#x27;])
+print(df[[&#x27;name&#x27;, &#x27;price&#x27;, &#x27;stock_value&#x27;, &#x27;segment&#x27;, &#x27;tier&#x27;]])"><h4><span class="num">P5</span>4. Create a new column</h4>
+<div class="ask"><b>If they ask:</b> “Add the stock value (price × stock) and a flag expensive / cheap.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>df[&#x27;new&#x27;] = ...</code> — Assigning to a new column name creates it. Column maths is done for all rows at once, no loop.</li><li><code>np.where(condition, a, b)</code> — Vectorised if/else: a where True, b where False.</li><li><code>pd.cut(col, bins, labels)</code> — Puts numbers into ranges (buckets).</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">df = products.copy()
+df[&#x27;stock_value&#x27;] = df[&#x27;price&#x27;] * df[&#x27;stock&#x27;]
+df[&#x27;segment&#x27;] = np.where(df[&#x27;price&#x27;] &gt; 100, &#x27;expensive&#x27;, &#x27;cheap&#x27;)
+df[&#x27;tier&#x27;] = pd.cut(df[&#x27;price&#x27;], bins=[0, 50, 1000, np.inf], labels=[&#x27;low&#x27;, &#x27;mid&#x27;, &#x27;high&#x27;])
+print(df[[&#x27;name&#x27;, &#x27;price&#x27;, &#x27;stock_value&#x27;, &#x27;segment&#x27;, &#x27;tier&#x27;]])</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">       name   price  stock_value    segment  tier
+0    iPhone   899.0      17980.0  expensive   mid
+1     Pixel   699.0      10485.0  expensive   mid
+2   MacBook  1199.0       9592.0  expensive  high
+3  ThinkPad  1499.0       7495.0  expensive  high
+4     Cable     9.9       1980.0      cheap   low
+5   Charger    29.9       2392.0      cheap   low
+6      Case     NaN          NaN      cheap   NaN</pre><div class="note">💡 NaN price gives NaN stock_value and a &#x27;cheap&#x27; segment because NaN &gt; 100 is False. Handle missing values first if it matters.</div></div><div class="card" data-s="5. missing values “fill the missing prices with the median price of their category.” / “drop rows with no price.” df = products.copy()
+print(df[&#x27;price&#x27;].isna().sum(), &#x27;missing&#x27;)
+df[&#x27;price_filled&#x27;] = df[&#x27;price&#x27;].fillna(df.groupby(&#x27;category&#x27;)[&#x27;price&#x27;].transform(&#x27;median&#x27;))
+print(df[[&#x27;name&#x27;, &#x27;category&#x27;, &#x27;price&#x27;, &#x27;price_filled&#x27;]])
+print(df.dropna(subset=[&#x27;price&#x27;]).shape)"><h4><span class="num">P6</span>5. Missing values</h4>
+<div class="ask"><b>If they ask:</b> “Fill the missing prices with the median price of their category.” / “Drop rows with no price.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>df[&#x27;price&#x27;].isna()</code> — True where missing.</li><li><code>fillna(value)</code> — Replace NaN by a value.</li><li><code>groupby(&#x27;category&#x27;)[&#x27;price&#x27;].transform(&#x27;median&#x27;)</code> — The median of each row&#x27;s category, returned with the SAME length as the table so it can be used in fillna.</li><li><code>dropna(subset=[&#x27;price&#x27;])</code> — Remove rows where price is missing.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">df = products.copy()
+print(df[&#x27;price&#x27;].isna().sum(), &#x27;missing&#x27;)
+df[&#x27;price_filled&#x27;] = df[&#x27;price&#x27;].fillna(df.groupby(&#x27;category&#x27;)[&#x27;price&#x27;].transform(&#x27;median&#x27;))
+print(df[[&#x27;name&#x27;, &#x27;category&#x27;, &#x27;price&#x27;, &#x27;price_filled&#x27;]])
+print(df.dropna(subset=[&#x27;price&#x27;]).shape)</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">1 missing
+       name category   price  price_filled
+0    iPhone    Phone   899.0         899.0
+1     Pixel    Phone   699.0         699.0
+2   MacBook   Laptop  1199.0        1199.0
+3  ThinkPad   Laptop  1499.0        1499.0
+4     Cable      Acc     9.9           9.9
+5   Charger      Acc    29.9          29.9
+6      Case      Acc     NaN          19.9
+(6, 6)</pre><div class="note">💡 Say why: median is less sensitive to outliers than mean.</div></div><div class="card" data-s="6. group and summarise “for each category: number of products, average price, total stock.” (= group by) summary = (products.groupby(&#x27;category&#x27;)
+           .agg(nb=(&#x27;product_id&#x27;, &#x27;count&#x27;),
+                avg_price=(&#x27;price&#x27;, &#x27;mean&#x27;),
+                total_stock=(&#x27;stock&#x27;, &#x27;sum&#x27;))
+           .reset_index())
+print(summary)"><h4><span class="num">P7</span>6. Group and summarise</h4>
+<div class="ask"><b>If they ask:</b> “For each category: number of products, average price, total stock.” (= GROUP BY)</div><div class="lbl">What each line does</div><ul class="steps"><li><code>groupby(&#x27;category&#x27;)</code> — Splits the table into one chunk per category.</li><li><code>.agg(name=(&#x27;column&#x27;,&#x27;function&#x27;))</code> — For each chunk, compute the listed statistics. Format: new_name=(&#x27;source_column&#x27;,&#x27;mean&#x27;).</li><li><code>reset_index()</code> — Turns the category (which becomes the index) back into a normal column.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">summary = (products.groupby(&#x27;category&#x27;)
+           .agg(nb=(&#x27;product_id&#x27;, &#x27;count&#x27;),
+                avg_price=(&#x27;price&#x27;, &#x27;mean&#x27;),
+                total_stock=(&#x27;stock&#x27;, &#x27;sum&#x27;))
+           .reset_index())
+print(summary)</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">  category  nb  avg_price  total_stock
+0      Acc   3       19.9          340
+1   Laptop   2     1349.0           13
+2    Phone   2      799.0           35</pre><div class="note">💡 NaN is skipped by mean, so Acc&#x27;s average only uses Cable and Charger.</div></div><div class="card" data-s="7. filter groups (having) “only categories with at least 3 products.” counts = products.groupby(&#x27;category&#x27;).size().reset_index(name=&#x27;nb&#x27;)
+print(counts[counts[&#x27;nb&#x27;] &gt;= 3])"><h4><span class="num">P8</span>7. Filter groups (HAVING)</h4>
+<div class="ask"><b>If they ask:</b> “Only categories with at least 3 products.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>Step 1</code> — Group and count, like above.</li><li><code>Step 2</code> — Filter the summary table with a normal mask. There is no separate HAVING in pandas.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">counts = products.groupby(&#x27;category&#x27;).size().reset_index(name=&#x27;nb&#x27;)
+print(counts[counts[&#x27;nb&#x27;] &gt;= 3])</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">  category  nb
+0      Acc   3</pre></div><div class="card" data-s="8. add a group value to every row “for each product, how far is its price from its category average?” (= sql avg over partition by) df = products.copy()
+df[&#x27;cat_avg&#x27;] = df.groupby(&#x27;category&#x27;)[&#x27;price&#x27;].transform(&#x27;mean&#x27;)
+df[&#x27;diff&#x27;] = df[&#x27;price&#x27;] - df[&#x27;cat_avg&#x27;]
+print(df[[&#x27;name&#x27;, &#x27;category&#x27;, &#x27;price&#x27;, &#x27;cat_avg&#x27;, &#x27;diff&#x27;]])"><h4><span class="num">P9</span>8. Add a group value to every row</h4>
+<div class="ask"><b>If they ask:</b> “For each product, how far is its price from its category average?” (= SQL AVG OVER PARTITION BY)</div><div class="lbl">What each line does</div><ul class="steps"><li><code>groupby(...)[&#x27;price&#x27;].transform(&#x27;mean&#x27;)</code> — Like agg, but the result has one value PER ROW, so you can store it as a new column.</li><li><code>agg vs transform</code> — agg: one row per group. transform: same number of rows as the original.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">df = products.copy()
+df[&#x27;cat_avg&#x27;] = df.groupby(&#x27;category&#x27;)[&#x27;price&#x27;].transform(&#x27;mean&#x27;)
+df[&#x27;diff&#x27;] = df[&#x27;price&#x27;] - df[&#x27;cat_avg&#x27;]
+print(df[[&#x27;name&#x27;, &#x27;category&#x27;, &#x27;price&#x27;, &#x27;cat_avg&#x27;, &#x27;diff&#x27;]])</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">       name category   price  cat_avg   diff
+0    iPhone    Phone   899.0    799.0  100.0
+1     Pixel    Phone   699.0    799.0 -100.0
+2   MacBook   Laptop  1199.0   1349.0 -150.0
+3  ThinkPad   Laptop  1499.0   1349.0  150.0
+4     Cable      Acc     9.9     19.9  -10.0
+5   Charger      Acc    29.9     19.9   10.0
+6      Case      Acc     NaN     19.9    NaN</pre><div class="note">💡 This replaces most SQL window-function questions.</div></div><div class="card" data-s="9. join tables (merge) “add the product name and price to each order, then compute revenue.” (= sql join) m = orders.merge(products, on=&#x27;product_id&#x27;, how=&#x27;left&#x27;, validate=&#x27;m:1&#x27;)
+m[&#x27;revenue&#x27;] = m[&#x27;qty&#x27;] * m[&#x27;price&#x27;]
+print(m[[&#x27;order_id&#x27;, &#x27;customer&#x27;, &#x27;name&#x27;, &#x27;qty&#x27;, &#x27;price&#x27;, &#x27;revenue&#x27;]])
+print(len(orders), len(m))"><h4><span class="num">P10</span>9. Join tables (merge)</h4>
+<div class="ask"><b>If they ask:</b> “Add the product name and price to each order, then compute revenue.” (= SQL JOIN)</div><div class="lbl">What each line does</div><ul class="steps"><li><code>orders.merge(products, on=&#x27;product_id&#x27;, how=&#x27;left&#x27;)</code> — Matches rows with the same product_id. how=&#x27;left&#x27; keeps all orders (LEFT JOIN). &#x27;inner&#x27; keeps only matches.</li><li><code>validate=&#x27;m:1&#x27;</code> — Safety check: many orders to one product. Raises an error if the products table has duplicate ids.</li><li><code>len(before) vs len(after)</code> — If the row count grows unexpectedly, your key is not unique.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">m = orders.merge(products, on=&#x27;product_id&#x27;, how=&#x27;left&#x27;, validate=&#x27;m:1&#x27;)
+m[&#x27;revenue&#x27;] = m[&#x27;qty&#x27;] * m[&#x27;price&#x27;]
+print(m[[&#x27;order_id&#x27;, &#x27;customer&#x27;, &#x27;name&#x27;, &#x27;qty&#x27;, &#x27;price&#x27;, &#x27;revenue&#x27;]])
+print(len(orders), len(m))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">   order_id customer     name  qty   price  revenue
+0         1     Emma   iPhone    1   899.0    899.0
+1         2     Emma  MacBook    1  1199.0   1199.0
+2         3    Lucas    Pixel    2   699.0   1398.0
+3         4    Chloe    Cable    3     9.9     29.7
+4         5    Chloe  Charger    1    29.9     29.9
+5         6     Hugo   iPhone    1   899.0    899.0
+6 6</pre></div><div class="card" data-s="10. total per customer “revenue per customer, biggest first, and each customer&#x27;s number of orders.” res = (m.groupby(&#x27;customer&#x27;)
+        .agg(revenue=(&#x27;revenue&#x27;, &#x27;sum&#x27;), nb_orders=(&#x27;order_id&#x27;, &#x27;nunique&#x27;))
+        .sort_values(&#x27;revenue&#x27;, ascending=false)
+        .reset_index())
+print(res)"><h4><span class="num">P11</span>10. Total per customer</h4>
+<div class="ask"><b>If they ask:</b> “Revenue per customer, biggest first, and each customer&#x27;s number of orders.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>groupby(&#x27;customer&#x27;)</code> — One chunk per customer.</li><li><code>agg(...)</code> — Sum revenue and count orders.</li><li><code>sort_values</code> — Biggest first.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">res = (m.groupby(&#x27;customer&#x27;)
+        .agg(revenue=(&#x27;revenue&#x27;, &#x27;sum&#x27;), nb_orders=(&#x27;order_id&#x27;, &#x27;nunique&#x27;))
+        .sort_values(&#x27;revenue&#x27;, ascending=False)
+        .reset_index())
+print(res)</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">  customer  revenue  nb_orders
+0     Emma   2098.0          2
+1    Lucas   1398.0          1
+2     Hugo    899.0          1
+3    Chloe     59.6          2</pre><div class="note">💡 nunique counts distinct values. count counts non-missing rows.</div></div><div class="card" data-s="11. things that have no match (anti-join) “which products were never ordered?” ordered_ids = orders[&#x27;product_id&#x27;].unique()
+print(products[~products[&#x27;product_id&#x27;].isin(ordered_ids)][[&#x27;product_id&#x27;, &#x27;name&#x27;]])"><h4><span class="num">P12</span>11. Things that have no match (anti-join)</h4>
+<div class="ask"><b>If they ask:</b> “Which products were never ordered?”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>isin()</code> — Checks whether each product_id is in the list of ordered ids.</li><li><code>~</code> — Flips True and False (NOT).</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">ordered_ids = orders[&#x27;product_id&#x27;].unique()
+print(products[~products[&#x27;product_id&#x27;].isin(ordered_ids)][[&#x27;product_id&#x27;, &#x27;name&#x27;]])</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">   product_id      name
+3           4  ThinkPad
+6           7      Case</pre></div><div class="card" data-s="12. dates and monthly totals “revenue per month and the % change versus the previous month.” m[&#x27;month&#x27;] = m[&#x27;date&#x27;].dt.to_period(&#x27;m&#x27;)
+monthly = m.groupby(&#x27;month&#x27;)[&#x27;revenue&#x27;].sum().to_frame(&#x27;revenue&#x27;)
+monthly[&#x27;previous&#x27;] = monthly[&#x27;revenue&#x27;].shift(1)
+monthly[&#x27;pct_change&#x27;] = (monthly[&#x27;revenue&#x27;].pct_change() * 100).round(1)
+print(monthly)"><h4><span class="num">P13</span>12. Dates and monthly totals</h4>
+<div class="ask"><b>If they ask:</b> “Revenue per month and the % change versus the previous month.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>m[&#x27;date&#x27;].dt.to_period(&#x27;M&#x27;)</code> — Extracts the year-month from a date column. .dt is the date toolbox: .dt.year .dt.month .dt.day_name().</li><li><code>groupby(&#x27;month&#x27;)[&#x27;revenue&#x27;].sum()</code> — Total per month.</li><li><code>pct_change()</code> — (this − previous) / previous.</li><li><code>shift(1)</code> — Moves values down by one row, so each row sees the previous row&#x27;s value.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">m[&#x27;month&#x27;] = m[&#x27;date&#x27;].dt.to_period(&#x27;M&#x27;)
+monthly = m.groupby(&#x27;month&#x27;)[&#x27;revenue&#x27;].sum().to_frame(&#x27;revenue&#x27;)
+monthly[&#x27;previous&#x27;] = monthly[&#x27;revenue&#x27;].shift(1)
+monthly[&#x27;pct_change&#x27;] = (monthly[&#x27;revenue&#x27;].pct_change() * 100).round(1)
+print(monthly)</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">         revenue  previous  pct_change
+month                                 
+2026-01   2297.0       NaN         NaN
+2026-02   1258.6    2297.0       -45.2
+2026-03    899.0    1258.6       -28.6</pre><div class="note">💡 Always sort by date before shift / rolling.</div></div><div class="card" data-s="13. running total and moving average “cumulative revenue and a 2-month moving average.” monthly[&#x27;cumulative&#x27;] = monthly[&#x27;revenue&#x27;].cumsum()
+monthly[&#x27;ma2&#x27;] = monthly[&#x27;revenue&#x27;].rolling(2).mean()
+print(monthly[[&#x27;revenue&#x27;, &#x27;cumulative&#x27;, &#x27;ma2&#x27;]])"><h4><span class="num">P14</span>13. Running total and moving average</h4>
+<div class="ask"><b>If they ask:</b> “Cumulative revenue and a 2-month moving average.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>cumsum()</code> — Running total.</li><li><code>rolling(2).mean()</code> — Average of the current and previous row. The first row is NaN because there is no previous row (use min_periods=1 to avoid that).</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">monthly[&#x27;cumulative&#x27;] = monthly[&#x27;revenue&#x27;].cumsum()
+monthly[&#x27;ma2&#x27;] = monthly[&#x27;revenue&#x27;].rolling(2).mean()
+print(monthly[[&#x27;revenue&#x27;, &#x27;cumulative&#x27;, &#x27;ma2&#x27;]])</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">         revenue  cumulative     ma2
+month                               
+2026-01   2297.0      2297.0     NaN
+2026-02   1258.6      3555.6  1777.8
+2026-03    899.0      4454.6  1078.8</pre></div><div class="card" data-s="14. rank and top n per group “the most expensive product in each category.” best = (products.dropna(subset=[&#x27;price&#x27;])
+        .sort_values(&#x27;price&#x27;, ascending=false)
+        .groupby(&#x27;category&#x27;).head(1))
+print(best[[&#x27;category&#x27;, &#x27;name&#x27;, &#x27;price&#x27;]])
+
+products[&#x27;rank_in_cat&#x27;] = products.groupby(&#x27;category&#x27;)[&#x27;price&#x27;].rank(method=&#x27;dense&#x27;, ascending=false)
+print(products[[&#x27;category&#x27;, &#x27;name&#x27;, &#x27;price&#x27;, &#x27;rank_in_cat&#x27;]])"><h4><span class="num">P15</span>14. Rank and top N per group</h4>
+<div class="ask"><b>If they ask:</b> “The most expensive product in each category.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>sort_values then groupby().head(1)</code> — Sort first so the best row is first in each group, then take the first row of each group.</li><li><code>rank(method=&#x27;dense&#x27;)</code> — Rank inside the group (SQL DENSE_RANK).</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">best = (products.dropna(subset=[&#x27;price&#x27;])
+        .sort_values(&#x27;price&#x27;, ascending=False)
+        .groupby(&#x27;category&#x27;).head(1))
+print(best[[&#x27;category&#x27;, &#x27;name&#x27;, &#x27;price&#x27;]])
+
+products[&#x27;rank_in_cat&#x27;] = products.groupby(&#x27;category&#x27;)[&#x27;price&#x27;].rank(method=&#x27;dense&#x27;, ascending=False)
+print(products[[&#x27;category&#x27;, &#x27;name&#x27;, &#x27;price&#x27;, &#x27;rank_in_cat&#x27;]])</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">  category      name   price
+3   Laptop  ThinkPad  1499.0
+0    Phone    iPhone   899.0
+5      Acc   Charger    29.9
+  category      name   price  rank_in_cat
+0    Phone    iPhone   899.0          1.0
+1    Phone     Pixel   699.0          2.0
+2   Laptop   MacBook  1199.0          2.0
+3   Laptop  ThinkPad  1499.0          1.0
+4      Acc     Cable     9.9          2.0
+5      Acc   Charger    29.9          1.0
+6      Acc      Case     NaN          NaN</pre></div><div class="card" data-s="15. pivot table “show revenue with customers as rows and months as columns.” pt = m.pivot_table(index=&#x27;customer&#x27;, columns=&#x27;month&#x27;, values=&#x27;revenue&#x27;,
+                   aggfunc=&#x27;sum&#x27;, fill_value=0)
+print(pt)"><h4><span class="num">P16</span>15. Pivot table</h4>
+<div class="ask"><b>If they ask:</b> “Show revenue with customers as rows and months as columns.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>pivot_table(index=rows, columns=columns, values=numbers, aggfunc=how to combine)</code> — Like an Excel pivot table.</li><li><code>fill_value=0</code> — Empty cells become 0 instead of NaN.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">pt = m.pivot_table(index=&#x27;customer&#x27;, columns=&#x27;month&#x27;, values=&#x27;revenue&#x27;,
+                   aggfunc=&#x27;sum&#x27;, fill_value=0)
+print(pt)</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">month     2026-01  2026-02  2026-03
+customer                           
+Chloe         0.0     59.6      0.0
+Emma        899.0   1199.0      0.0
+Hugo          0.0      0.0    899.0
+Lucas      1398.0      0.0      0.0</pre></div><div class="card" data-s="16. clean text “standardise names: trim spaces, lowercase, find those containing &#x27;pro&#x27;.” s = pd.series([&#x27;  iphone pro &#x27;, &#x27;pixel&#x27;, &#x27; macbook pro&#x27;])
+clean = s.str.strip().str.lower()
+print(clean.tolist())
+print(clean.str.contains(&#x27;pro&#x27;).tolist())"><h4><span class="num">P17</span>16. Clean text</h4>
+<div class="ask"><b>If they ask:</b> “Standardise names: trim spaces, lowercase, find those containing &#x27;pro&#x27;.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>.str</code> — Gives you string methods on a whole column: .str.strip() .str.lower() .str.contains() .str.replace() .str.split()</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">s = pd.Series([&#x27;  iPhone Pro &#x27;, &#x27;PIXEL&#x27;, &#x27; macbook pro&#x27;])
+clean = s.str.strip().str.lower()
+print(clean.tolist())
+print(clean.str.contains(&#x27;pro&#x27;).tolist())</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">[&#x27;iphone pro&#x27;, &#x27;pixel&#x27;, &#x27;macbook pro&#x27;]
+[True, False, True]</pre></div><div class="card" data-s="17. outliers and correlation “flag outliers in the price column. is price correlated with stock?” x = products[&#x27;price&#x27;].dropna()
+q1, q3 = x.quantile(0.25), x.quantile(0.75)
+iqr = q3 - q1
+low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+print(&#x27;limits:&#x27;, round(low, 1), round(high, 1))
+print(products[(products[&#x27;price&#x27;] &lt; low) | (products[&#x27;price&#x27;] &gt; high)])
+print(round(products[&#x27;price&#x27;].corr(products[&#x27;stock&#x27;]), 3))"><h4><span class="num">P18</span>17. Outliers and correlation</h4>
+<div class="ask"><b>If they ask:</b> “Flag outliers in the price column. Is price correlated with stock?”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>quantile(0.25) / quantile(0.75)</code> — 25th and 75th percentile values (Q1, Q3).</li><li><code>IQR = Q3 − Q1</code> — The spread of the middle half.</li><li><code>Outlier rule</code> — Below Q1 − 1.5·IQR or above Q3 + 1.5·IQR.</li><li><code>corr()</code> — Correlation from −1 to 1: +1 move together, 0 unrelated, −1 move opposite.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">x = products[&#x27;price&#x27;].dropna()
+q1, q3 = x.quantile(0.25), x.quantile(0.75)
+iqr = q3 - q1
+low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+print(&#x27;limits:&#x27;, round(low, 1), round(high, 1))
+print(products[(products[&#x27;price&#x27;] &lt; low) | (products[&#x27;price&#x27;] &gt; high)])
+print(round(products[&#x27;price&#x27;].corr(products[&#x27;stock&#x27;]), 3))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">limits: -1193.1 2514.2
+Empty DataFrame
+Columns: [product_id, category, name, price, stock, rank_in_cat]
+Index: []
+-0.805</pre></div><div class="card" data-s="18. prices, returns and a simple back-test “given daily prices, compute returns, build a momentum signal, and measure the strategy.” rng = np.random.default_rng(0)
+px = pd.series(100 * np.cumprod(1 + rng.normal(0.0005, 0.01, 250)),
+               index=pd.bdate_range(&#x27;2026-01-01&#x27;, periods=250))
+ret = px.pct_change()
+signal = px &gt; px.shift(3)
+position = signal.shift(1).fillna(false).astype(int)
+strat = position * ret
+equity = (1 + strat.fillna(0)).cumprod()
+sharpe = strat.mean() / strat.std() * np.sqrt(252)
+drawdown = (equity / equity.cummax() - 1).min()
+print(&#x27;final value of 1 euro:&#x27;, round(equity.iloc[-1], 3))
+print(&#x27;sharpe:&#x27;, round(sharpe, 2), &#x27; max drawdown:&#x27;, round(drawdown, 3))"><h4><span class="num">P19</span>18. Prices, returns and a simple back-test</h4>
+<div class="ask"><b>If they ask:</b> “Given daily prices, compute returns, build a momentum signal, and measure the strategy.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>pct_change()</code> — Daily return = today / yesterday − 1.</li><li><code>signal</code> — A yes/no decision from past data. Here: price rose over the last 3 days.</li><li><code>signal.shift(1)</code> — IMPORTANT: you only know today&#x27;s signal at today&#x27;s close, so you can only trade on it tomorrow. Shifting stops look-ahead bias.</li><li><code>strategy return</code> — position × next day&#x27;s return.</li><li><code>(1+r).cumprod()</code> — Growth of 1 euro invested.</li><li><code>Sharpe</code> — mean/std × √252, return per unit of risk, annualised.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">rng = np.random.default_rng(0)
+px = pd.Series(100 * np.cumprod(1 + rng.normal(0.0005, 0.01, 250)),
+               index=pd.bdate_range(&#x27;2026-01-01&#x27;, periods=250))
+ret = px.pct_change()
+signal = px &gt; px.shift(3)
+position = signal.shift(1).fillna(False).astype(int)
+strat = position * ret
+equity = (1 + strat.fillna(0)).cumprod()
+sharpe = strat.mean() / strat.std() * np.sqrt(252)
+drawdown = (equity / equity.cummax() - 1).min()
+print(&#x27;final value of 1 euro:&#x27;, round(equity.iloc[-1], 3))
+print(&#x27;sharpe:&#x27;, round(sharpe, 2), &#x27; max drawdown:&#x27;, round(drawdown, 3))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">final value of 1 euro: 1.124
+sharpe: 1.06  max drawdown: -0.096</pre><div class="note">💡 Mention: transaction costs, overfitting, out-of-sample testing.</div></div></section>
+<section id="py"><h2>Python hands-on</h2><div class="card" data-s="count things (dictionary) “count how often each word appears.” text = &#x27;the cat and the dog and the bird&#x27;
+counts = {}
+for w in text.split():
+    counts[w] = counts.get(w, 0) + 1
+print(counts)
+
+from collections import counter
+print(counter(text.split()).most_common(2))"><h4><span class="num">Y1</span>Count things (dictionary)</h4>
+<div class="ask"><b>If they ask:</b> “Count how often each word appears.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>counts = {}</code> — Empty dictionary: key = word, value = count.</li><li><code>counts.get(w, 0) + 1</code> — Current count, or 0 if new.</li><li><code>Counter</code> — Does the same in one line.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">text = &#x27;the cat and the dog and the bird&#x27;
+counts = {}
+for w in text.split():
+    counts[w] = counts.get(w, 0) + 1
+print(counts)
+
+from collections import Counter
+print(Counter(text.split()).most_common(2))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">{&#x27;the&#x27;: 3, &#x27;cat&#x27;: 1, &#x27;and&#x27;: 2, &#x27;dog&#x27;: 1, &#x27;bird&#x27;: 1}
+[(&#x27;the&#x27;, 3), (&#x27;and&#x27;, 2)]</pre></div><div class="card" data-s="list comprehension “square the even numbers.” nums = [1, 2, 3, 4, 5, 6]
+print([x ** 2 for x in nums if x % 2 == 0])
+print({x: x ** 2 for x in nums})
+print(sorted(set([3, 1, 3, 2])))"><h4><span class="num">Y2</span>List comprehension</h4>
+<div class="ask"><b>If they ask:</b> “Square the even numbers.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>[expr for x in list if condition]</code> — A loop and an if on one line. Read it as: for each x, if condition, keep expr.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">nums = [1, 2, 3, 4, 5, 6]
+print([x ** 2 for x in nums if x % 2 == 0])
+print({x: x ** 2 for x in nums})
+print(sorted(set([3, 1, 3, 2])))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">[4, 16, 36]
+{1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36}
+[1, 2, 3]</pre></div><div class="card" data-s="sort with a key “sort employees by salary descending, then name.” people = [(&#x27;ana&#x27;, 3000), (&#x27;bob&#x27;, 2500), (&#x27;cara&#x27;, 3000)]
+print(sorted(people, key=lambda p: (-p[1], p[0])))
+print(max(people, key=lambda p: p[1]))"><h4><span class="num">Y3</span>Sort with a key</h4>
+<div class="ask"><b>If they ask:</b> “Sort employees by salary descending, then name.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>key=lambda p: ...</code> — Tells sorted() what to sort by. lambda is a tiny nameless function.</li><li><code>-p[1]</code> — The minus sign sorts numbers descending.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">people = [(&#x27;Ana&#x27;, 3000), (&#x27;Bob&#x27;, 2500), (&#x27;Cara&#x27;, 3000)]
+print(sorted(people, key=lambda p: (-p[1], p[0])))
+print(max(people, key=lambda p: p[1]))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">[(&#x27;Ana&#x27;, 3000), (&#x27;Cara&#x27;, 3000), (&#x27;Bob&#x27;, 2500)]
+(&#x27;Ana&#x27;, 3000)</pre></div><div class="card" data-s="function with edge cases “write a function that returns the average of a list.” def average(nums):
+    if not nums:
+        return none
+    return sum(nums) / len(nums)
+
+print(average([1, 2, 3, 4]), average([]), average([5]))"><h4><span class="num">Y4</span>Function with edge cases</h4>
+<div class="ask"><b>If they ask:</b> “Write a function that returns the average of a list.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>if not nums</code> — Empty list is the classic edge case. Decide what to return and say so.</li><li><code>isinstance</code> — Check types if input may be wrong.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def average(nums):
+    if not nums:
+        return None
+    return sum(nums) / len(nums)
+
+print(average([1, 2, 3, 4]), average([]), average([5]))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">2.5 None 5.0</pre><div class="note">💡 Always test: empty, one item, negatives, duplicates.</div></div><div class="card" data-s="two sum (dictionary trick) “find two numbers that add up to the target. return their positions.” def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        need = target - x
+        if need in seen:
+            return [seen[need], i]
+        seen[x] = i
+    return []
+
+print(two_sum([2, 7, 11, 15], 9), two_sum([3, 3], 6), two_sum([1, 2], 10))"><h4><span class="num">Y5</span>Two Sum (dictionary trick)</h4>
+<div class="ask"><b>If they ask:</b> “Find two numbers that add up to the target. Return their positions.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>seen</code> — Remembers each number and where we saw it.</li><li><code>need = target - x</code> — For each number, which partner would complete it?</li><li><code>if need in seen</code> — Have we already seen that partner? Then we are done.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        need = target - x
+        if need in seen:
+            return [seen[need], i]
+        seen[x] = i
+    return []
+
+print(two_sum([2, 7, 11, 15], 9), two_sum([3, 3], 6), two_sum([1, 2], 10))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">[0, 1] [0, 1] []</pre></div><div class="card" data-s="stock profit (one pass) “best profit from one buy then one sell.” def max_profit(prices):
+    if not prices:
+        return 0
+    lowest, best = prices[0], 0
+    for p in prices[1:]:
+        best = max(best, p - lowest)
+        lowest = min(lowest, p)
+    return best
+
+print(max_profit([7, 1, 5, 3, 6, 4]), max_profit([5, 4, 3]), max_profit([]))"><h4><span class="num">Y6</span>Stock profit (one pass)</h4>
+<div class="ask"><b>If they ask:</b> “Best profit from one buy then one sell.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>lowest</code> — Cheapest price seen so far.</li><li><code>p - lowest</code> — Profit if I sold today.</li><li><code>best = max(...)</code> — Keep the largest profit.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def max_profit(prices):
+    if not prices:
+        return 0
+    lowest, best = prices[0], 0
+    for p in prices[1:]:
+        best = max(best, p - lowest)
+        lowest = min(lowest, p)
+    return best
+
+print(max_profit([7, 1, 5, 3, 6, 4]), max_profit([5, 4, 3]), max_profit([]))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">5 0 0</pre></div><div class="card" data-s="brackets (stack) “check that brackets are balanced.” def balanced(s):
+    pairs = {&#x27;)&#x27;: &#x27;(&#x27;, &#x27;]&#x27;: &#x27;[&#x27;, &#x27;}&#x27;: &#x27;{&#x27;}
+    stack = []
+    for ch in s:
+        if ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return false
+        elif ch in &#x27;([{&#x27;:
+            stack.append(ch)
+    return not stack
+
+print(balanced(&#x27;([]{})&#x27;), balanced(&#x27;(]&#x27;), balanced(&#x27;((&#x27;), balanced(&#x27;&#x27;))"><h4><span class="num">Y7</span>Brackets (stack)</h4>
+<div class="ask"><b>If they ask:</b> “Check that brackets are balanced.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>stack</code> — A list where we only add and remove at the end.</li><li><code>pairs</code> — Each closing bracket maps to its opening one.</li><li><code>pop()</code> — Removes the most recent opening bracket.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def balanced(s):
+    pairs = {&#x27;)&#x27;: &#x27;(&#x27;, &#x27;]&#x27;: &#x27;[&#x27;, &#x27;}&#x27;: &#x27;{&#x27;}
+    stack = []
+    for ch in s:
+        if ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+        elif ch in &#x27;([{&#x27;:
+            stack.append(ch)
+    return not stack
+
+print(balanced(&#x27;([]{})&#x27;), balanced(&#x27;(]&#x27;), balanced(&#x27;((&#x27;), balanced(&#x27;&#x27;))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">True False False True</pre></div><div class="card" data-s="warm-ups “fizzbuzz / palindrome / fibonacci.” def fizzbuzz(n):
+    out = []
+    for i in range(1, n + 1):
+        if i % 15 == 0: out.append(&#x27;fizzbuzz&#x27;)
+        elif i % 3 == 0: out.append(&#x27;fizz&#x27;)
+        elif i % 5 == 0: out.append(&#x27;buzz&#x27;)
+        else: out.append(str(i))
+    return out
+
+def is_palindrome(s):
+    t = [c.lower() for c in s if c.isalnum()]
+    return t == t[::-1]
+
+def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+print(fizzbuzz(15)[-5:], is_palindrome(&#x27;a man, a plan, a canal: panama&#x27;), [fib(i) for i in range(10)])"><h4><span class="num">Y8</span>Warm-ups</h4>
+<div class="ask"><b>If they ask:</b> “FizzBuzz / palindrome / fibonacci.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>%</code> — Remainder of division. n % 3 == 0 means divisible by 3.</li><li><code>s[::-1]</code> — Reverses a string or list.</li><li><code>a, b = b, a + b</code> — Update both variables at once.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def fizzbuzz(n):
+    out = []
+    for i in range(1, n + 1):
+        if i % 15 == 0: out.append(&#x27;FizzBuzz&#x27;)
+        elif i % 3 == 0: out.append(&#x27;Fizz&#x27;)
+        elif i % 5 == 0: out.append(&#x27;Buzz&#x27;)
+        else: out.append(str(i))
+    return out
+
+def is_palindrome(s):
+    t = [c.lower() for c in s if c.isalnum()]
+    return t == t[::-1]
+
+def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+print(fizzbuzz(15)[-5:], is_palindrome(&#x27;A man, a plan, a canal: Panama&#x27;), [fib(i) for i in range(10)])</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">[&#x27;11&#x27;, &#x27;Fizz&#x27;, &#x27;13&#x27;, &#x27;14&#x27;, &#x27;FizzBuzz&#x27;] True [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</pre></div><div class="card" data-s="read data safely “parse messy numbers.” raw = [&#x27;12&#x27;, &#x27;7.5&#x27;, &#x27;n/a&#x27;, &#x27;&#x27;, &#x27;3&#x27;]
+clean = []
+for v in raw:
+    try:
+        clean.append(float(v))
+    except valueerror:
+        pass
+print(clean, sum(clean) / len(clean))"><h4><span class="num">Y9</span>Read data safely</h4>
+<div class="ask"><b>If they ask:</b> “Parse messy numbers.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>try / except</code> — Run risky code, handle the failure without crashing.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">raw = [&#x27;12&#x27;, &#x27;7.5&#x27;, &#x27;n/a&#x27;, &#x27;&#x27;, &#x27;3&#x27;]
+clean = []
+for v in raw:
+    try:
+        clean.append(float(v))
+    except ValueError:
+        pass
+print(clean, sum(clean) / len(clean))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">[12.0, 7.5, 3.0] 7.5</pre></div><div class="card" data-s="numpy basics “normalise an array, find the biggest value&#x27;s position.” import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.shape, a.sum(axis=0), a.mean(axis=1))
+x = np.array([10., 20., 30., 40.])
+print((x - x.mean()) / x.std(ddof=1), np.argmax(x))"><h4><span class="num">Y10</span>NumPy basics</h4>
+<div class="ask"><b>If they ask:</b> “Normalise an array, find the biggest value&#x27;s position.”</div><div class="lbl">What each line does</div><ul class="steps"><li><code>np.array</code> — Fast list for maths: operations apply to every element.</li><li><code>axis</code> — axis=0 goes down the columns, axis=1 across the rows.</li></ul>
+<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.shape, a.sum(axis=0), a.mean(axis=1))
+x = np.array([10., 20., 30., 40.])
+print((x - x.mean()) / x.std(ddof=1), np.argmax(x))</pre></div>
+<div class="lbl">Output you should get</div><pre class="out">(2, 3) [5 7 9] [2. 5.]
+[-1.161895   -0.38729833  0.38729833  1.161895  ] 3</pre></div></section>
+<section id="math" class="on"><h2>Math cheat sheet</h2><h3>All formulas A–Z, coded the way the tutorial asked</h3>
+<div class="note">Same style as the tutorial: a function that takes the inputs and returns the result. Vector functions expect <code>np.array</code> inputs (as in the tutorial test code). <code>import numpy as np</code> is needed at the top. I tested every function on sample values.</div>
+<table class="ft"><tr><th>Concept</th><th>Formula</th><th>Python function</th></tr><tr class="frow" data-s="accuracy"><td><b>Accuracy</b></td><td class="fm">(TP+TN)/(TP+FP+FN+TN)</td><td><pre class="code small">def accuracy(tp, fp, fn, tn):
+    return (tp + tn) / (tp + fp + fn + tn)</pre></td></tr><tr class="frow" data-s="annualised return (from daily mean)"><td><b>Annualised return (from daily mean)</b></td><td class="fm">mean daily return × 252</td><td><pre class="code small">def annual_return(returns):
+    return np.mean(returns) * 252</pre></td></tr><tr class="frow" data-s="annualised volatility"><td><b>Annualised volatility</b></td><td class="fm">std(daily returns) × √252</td><td><pre class="code small">def annual_vol(returns):
+    return np.std(returns, ddof=1) * np.sqrt(252)</pre></td></tr><tr class="frow" data-s="bayes&#x27; theorem"><td><b>Bayes&#x27; theorem</b></td><td class="fm">P(A|B) = P(B|A)·P(A) / P(B)</td><td><pre class="code small">def bayes(p_b_given_a, p_a, p_b):
+    return p_b_given_a * p_a / p_b</pre></td></tr><tr class="frow" data-s="beta (vs market)"><td><b>Beta (vs market)</b></td><td class="fm">cov(stock, market) / var(market)</td><td><pre class="code small">def beta(stock_returns, market_returns):
+    return np.cov(stock_returns, market_returns, ddof=1)[0, 1] / np.var(market_returns, ddof=1)</pre></td></tr><tr class="frow" data-s="cagr"><td><b>CAGR</b></td><td class="fm">(end/start)^(1/years) − 1</td><td><pre class="code small">def cagr(start, end, years):
+    return (end / start) ** (1 / years) - 1</pre></td></tr><tr class="frow" data-s="confidence interval (95%, mean)"><td><b>Confidence interval (95%, mean)</b></td><td class="fm">x̄ ± 1.96 · s/√n</td><td><pre class="code small">def conf_interval_95(x):
+    x = np.asarray(x, float)
+    se = x.std(ddof=1) / np.sqrt(len(x))
+    return x.mean() - 1.96 * se, x.mean() + 1.96 * se</pre></td></tr><tr class="frow" data-s="correlation"><td><b>Correlation</b></td><td class="fm">cov(x,y) / (std_x · std_y)</td><td><pre class="code small">def correlation(x, y):
+    return np.corrcoef(x, y)[0, 1]</pre></td></tr><tr class="frow" data-s="cosine distance"><td><b>Cosine distance</b></td><td class="fm">1 − cosine similarity</td><td><pre class="code small">def cosine_distance(vector1, vector2):
+    return 1 - np.dot(vector1, vector2) / (np.linalg.norm(vector1) * np.linalg.norm(vector2))</pre></td></tr><tr class="frow" data-s="cosine similarity"><td><b>Cosine similarity</b></td><td class="fm">(a·b) / (‖a‖·‖b‖)</td><td><pre class="code small">def cosine(vector1, vector2):
+    return np.dot(vector1, vector2) / (np.linalg.norm(vector1) * np.linalg.norm(vector2))</pre></td></tr><tr class="frow" data-s="covariance (sample)"><td><b>Covariance (sample)</b></td><td class="fm">Σ(x−x̄)(y−ȳ) / (n−1)</td><td><pre class="code small">def covariance(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    return np.sum((x - x.mean()) * (y - y.mean())) / (len(x) - 1)</pre></td></tr><tr class="frow" data-s="cumulative return"><td><b>Cumulative return</b></td><td class="fm">Π(1+rᵢ) − 1</td><td><pre class="code small">def cumulative_return(returns):
+    return np.prod(1 + np.asarray(returns)) - 1</pre></td></tr><tr class="frow" data-s="dot product"><td><b>Dot product</b></td><td class="fm">Σ aᵢ·bᵢ</td><td><pre class="code small">def dot(vector1, vector2):
+    return np.sum(np.asarray(vector1) * np.asarray(vector2))   # = np.dot(vector1, vector2)</pre></td></tr><tr class="frow" data-s="euclidean distance"><td><b>Euclidean distance</b></td><td class="fm">√Σ(aᵢ−bᵢ)²  =  ‖a−b‖</td><td><pre class="code small">def euclidean(vector1, vector2):
+    return np.linalg.norm(vector1 - vector2)      # vectors must be np.array</pre></td></tr><tr class="frow" data-s="expected value"><td><b>Expected value</b></td><td class="fm">Σ x · p(x)</td><td><pre class="code small">def expected_value(values, probs):
+    return np.sum(np.asarray(values) * np.asarray(probs))</pre></td></tr><tr class="frow" data-s="f1 score"><td><b>F1 score</b></td><td class="fm">2·P·R / (P+R)</td><td><pre class="code small">def f1(precision, recall):
+    return 2 * precision * recall / (precision + recall)</pre></td></tr><tr class="frow" data-s="future value (compound interest)"><td><b>Future value (compound interest)</b></td><td class="fm">PV · (1+r)ⁿ</td><td><pre class="code small">def future_value(pv, rate, years):
+    return pv * (1 + rate) ** years</pre></td></tr><tr class="frow" data-s="iqr outlier limits"><td><b>IQR outlier limits</b></td><td class="fm">Q1 − 1.5·IQR , Q3 + 1.5·IQR</td><td><pre class="code small">def iqr_limits(x):
+    q1, q3 = np.percentile(x, [25, 75])
+    iqr = q3 - q1
+    return q1 - 1.5 * iqr, q3 + 1.5 * iqr</pre></td></tr><tr class="frow" data-s="log return"><td><b>Log return</b></td><td class="fm">ln(Pₜ / Pₜ₋₁)</td><td><pre class="code small">def log_returns(prices):
+    p = np.asarray(prices, float)
+    return np.log(p[1:] / p[:-1])</pre></td></tr><tr class="frow" data-s="mae (mean absolute error)"><td><b>MAE (mean absolute error)</b></td><td class="fm">mean |y − ŷ|</td><td><pre class="code small">def mae(y, y_pred):
+    return np.mean(np.abs(np.asarray(y) - np.asarray(y_pred)))</pre></td></tr><tr class="frow" data-s="manhattan distance"><td><b>Manhattan distance</b></td><td class="fm">Σ |aᵢ−bᵢ|</td><td><pre class="code small">def manhattan(vector1, vector2):
+    return np.sum(np.abs(vector1 - vector2))      # vectors must be np.array</pre></td></tr><tr class="frow" data-s="max drawdown"><td><b>Max drawdown</b></td><td class="fm">min( price / running max − 1 )</td><td><pre class="code small">def max_drawdown(prices):
+    p = np.asarray(prices, float)
+    return np.min(p / np.maximum.accumulate(p) - 1)</pre></td></tr><tr class="frow" data-s="mean"><td><b>Mean</b></td><td class="fm">Σx / n</td><td><pre class="code small">def mean(x):
+    return np.sum(x) / len(x)</pre></td></tr><tr class="frow" data-s="median"><td><b>Median</b></td><td class="fm">middle value of the sorted data</td><td><pre class="code small">def median(x):
+    s = sorted(x)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2</pre></td></tr><tr class="frow" data-s="min-max scaling"><td><b>Min-max scaling</b></td><td class="fm">(x − min) / (max − min)</td><td><pre class="code small">def minmax(x):
+    x = np.asarray(x, float)
+    return (x - x.min()) / (x.max() - x.min())</pre></td></tr><tr class="frow" data-s="moving average (window k)"><td><b>Moving average (window k)</b></td><td class="fm">average of last k values</td><td><pre class="code small">def moving_average(x, k):
+    x = np.asarray(x, float)
+    return np.convolve(x, np.ones(k) / k, mode=&#x27;valid&#x27;)</pre></td></tr><tr class="frow" data-s="norm (vector length)"><td><b>Norm (vector length)</b></td><td class="fm">√Σ aᵢ²</td><td><pre class="code small">def norm(vector1):
+    return np.sqrt(np.sum(np.asarray(vector1) ** 2))   # = np.linalg.norm(vector1)</pre></td></tr><tr class="frow" data-s="ols slope and intercept"><td><b>OLS slope and intercept</b></td><td class="fm">slope = cov(x,y)/var(x) ; intercept = ȳ − slope·x̄</td><td><pre class="code small">def ols(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    slope = np.cov(x, y, ddof=1)[0, 1] / np.var(x, ddof=1)
+    return slope, y.mean() - slope * x.mean()</pre></td></tr><tr class="frow" data-s="precision"><td><b>Precision</b></td><td class="fm">TP / (TP+FP)</td><td><pre class="code small">def precision(tp, fp):
+    return tp / (tp + fp)</pre></td></tr><tr class="frow" data-s="recall"><td><b>Recall</b></td><td class="fm">TP / (TP+FN)</td><td><pre class="code small">def recall(tp, fn):
+    return tp / (tp + fn)</pre></td></tr><tr class="frow" data-s="rmse"><td><b>RMSE</b></td><td class="fm">√ mean (y − ŷ)²</td><td><pre class="code small">def rmse(y, y_pred):
+    return np.sqrt(np.mean((np.asarray(y) - np.asarray(y_pred)) ** 2))</pre></td></tr><tr class="frow" data-s="r² (coefficient of determination)"><td><b>R² (coefficient of determination)</b></td><td class="fm">1 − SS_res / SS_tot</td><td><pre class="code small">def r_squared(y, y_pred):
+    y, y_pred = np.asarray(y, float), np.asarray(y_pred, float)
+    return 1 - np.sum((y - y_pred) ** 2) / np.sum((y - y.mean()) ** 2)</pre></td></tr><tr class="frow" data-s="sharpe ratio (annualised)"><td><b>Sharpe ratio (annualised)</b></td><td class="fm">mean / std × √252</td><td><pre class="code small">def sharpe(returns, rf_daily=0.0):
+    excess = np.asarray(returns, float) - rf_daily
+    return excess.mean() / excess.std(ddof=1) * np.sqrt(252)</pre></td></tr><tr class="frow" data-s="simple return"><td><b>Simple return</b></td><td class="fm">Pₜ / Pₜ₋₁ − 1</td><td><pre class="code small">def simple_returns(prices):
+    p = np.asarray(prices, float)
+    return p[1:] / p[:-1] - 1</pre></td></tr><tr class="frow" data-s="standard deviation (sample)"><td><b>Standard deviation (sample)</b></td><td class="fm">√variance</td><td><pre class="code small">def std(x):
+    return np.sqrt(np.sum((np.asarray(x, float) - np.mean(x)) ** 2) / (len(x) - 1))</pre></td></tr><tr class="frow" data-s="standard error of the mean"><td><b>Standard error of the mean</b></td><td class="fm">s / √n</td><td><pre class="code small">def std_error(x):
+    return np.std(x, ddof=1) / np.sqrt(len(x))</pre></td></tr><tr class="frow" data-s="t-statistic (mean vs μ0)"><td><b>t-statistic (mean vs μ0)</b></td><td class="fm">(x̄ − μ0) / (s/√n)</td><td><pre class="code small">def t_stat(x, mu0):
+    x = np.asarray(x, float)
+    return (x.mean() - mu0) / (x.std(ddof=1) / np.sqrt(len(x)))</pre></td></tr><tr class="frow" data-s="variance (population)"><td><b>Variance (population)</b></td><td class="fm">Σ(x−x̄)² / n</td><td><pre class="code small">def variance_pop(x):
+    x = np.asarray(x, float)
+    return np.sum((x - x.mean()) ** 2) / len(x)</pre></td></tr><tr class="frow" data-s="variance (sample)"><td><b>Variance (sample)</b></td><td class="fm">Σ(x−x̄)² / (n−1)</td><td><pre class="code small">def variance(x):
+    x = np.asarray(x, float)
+    return np.sum((x - x.mean()) ** 2) / (len(x) - 1)</pre></td></tr><tr class="frow" data-s="z-score"><td><b>Z-score</b></td><td class="fm">(x − mean) / std</td><td><pre class="code small">def zscore(x):
+    x = np.asarray(x, float)
+    return (x - x.mean()) / x.std(ddof=1)</pre></td></tr></table>
+<div class="lbl">Every function in one block</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy all</button><pre class="code">import numpy as np
+
+
+def accuracy(tp, fp, fn, tn):
+    return (tp + tn) / (tp + fp + fn + tn)
+
+
+def annual_return(returns):
+    return np.mean(returns) * 252
+
+
+def annual_vol(returns):
+    return np.std(returns, ddof=1) * np.sqrt(252)
+
+
+def bayes(p_b_given_a, p_a, p_b):
+    return p_b_given_a * p_a / p_b
+
+
+def beta(stock_returns, market_returns):
+    return np.cov(stock_returns, market_returns, ddof=1)[0, 1] / np.var(market_returns, ddof=1)
+
+
+def cagr(start, end, years):
+    return (end / start) ** (1 / years) - 1
+
+
+def conf_interval_95(x):
+    x = np.asarray(x, float)
+    se = x.std(ddof=1) / np.sqrt(len(x))
+    return x.mean() - 1.96 * se, x.mean() + 1.96 * se
+
+
+def correlation(x, y):
+    return np.corrcoef(x, y)[0, 1]
+
+
+def cosine_distance(vector1, vector2):
+    return 1 - np.dot(vector1, vector2) / (np.linalg.norm(vector1) * np.linalg.norm(vector2))
+
+
+def cosine(vector1, vector2):
+    return np.dot(vector1, vector2) / (np.linalg.norm(vector1) * np.linalg.norm(vector2))
+
+
+def covariance(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    return np.sum((x - x.mean()) * (y - y.mean())) / (len(x) - 1)
+
+
+def cumulative_return(returns):
+    return np.prod(1 + np.asarray(returns)) - 1
+
+
+def dot(vector1, vector2):
+    return np.sum(np.asarray(vector1) * np.asarray(vector2))   # = np.dot(vector1, vector2)
+
+
+def euclidean(vector1, vector2):
+    return np.linalg.norm(vector1 - vector2)      # vectors must be np.array
+
+
+def expected_value(values, probs):
+    return np.sum(np.asarray(values) * np.asarray(probs))
+
+
+def f1(precision, recall):
+    return 2 * precision * recall / (precision + recall)
+
+
+def future_value(pv, rate, years):
+    return pv * (1 + rate) ** years
+
+
+def iqr_limits(x):
+    q1, q3 = np.percentile(x, [25, 75])
+    iqr = q3 - q1
+    return q1 - 1.5 * iqr, q3 + 1.5 * iqr
+
+
+def log_returns(prices):
+    p = np.asarray(prices, float)
+    return np.log(p[1:] / p[:-1])
+
+
+def mae(y, y_pred):
+    return np.mean(np.abs(np.asarray(y) - np.asarray(y_pred)))
+
+
+def manhattan(vector1, vector2):
+    return np.sum(np.abs(vector1 - vector2))      # vectors must be np.array
+
+
+def max_drawdown(prices):
+    p = np.asarray(prices, float)
+    return np.min(p / np.maximum.accumulate(p) - 1)
+
+
+def mean(x):
+    return np.sum(x) / len(x)
+
+
+def median(x):
+    s = sorted(x)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+
+def minmax(x):
+    x = np.asarray(x, float)
+    return (x - x.min()) / (x.max() - x.min())
+
+
+def moving_average(x, k):
+    x = np.asarray(x, float)
+    return np.convolve(x, np.ones(k) / k, mode=&#x27;valid&#x27;)
+
+
+def norm(vector1):
+    return np.sqrt(np.sum(np.asarray(vector1) ** 2))   # = np.linalg.norm(vector1)
+
+
+def ols(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    slope = np.cov(x, y, ddof=1)[0, 1] / np.var(x, ddof=1)
+    return slope, y.mean() - slope * x.mean()
+
+
+def precision(tp, fp):
+    return tp / (tp + fp)
+
+
+def recall(tp, fn):
+    return tp / (tp + fn)
+
+
+def rmse(y, y_pred):
+    return np.sqrt(np.mean((np.asarray(y) - np.asarray(y_pred)) ** 2))
+
+
+def r_squared(y, y_pred):
+    y, y_pred = np.asarray(y, float), np.asarray(y_pred, float)
+    return 1 - np.sum((y - y_pred) ** 2) / np.sum((y - y.mean()) ** 2)
+
+
+def sharpe(returns, rf_daily=0.0):
+    excess = np.asarray(returns, float) - rf_daily
+    return excess.mean() / excess.std(ddof=1) * np.sqrt(252)
+
+
+def simple_returns(prices):
+    p = np.asarray(prices, float)
+    return p[1:] / p[:-1] - 1
+
+
+def std(x):
+    return np.sqrt(np.sum((np.asarray(x, float) - np.mean(x)) ** 2) / (len(x) - 1))
+
+
+def std_error(x):
+    return np.std(x, ddof=1) / np.sqrt(len(x))
+
+
+def t_stat(x, mu0):
+    x = np.asarray(x, float)
+    return (x.mean() - mu0) / (x.std(ddof=1) / np.sqrt(len(x)))
+
+
+def variance_pop(x):
+    x = np.asarray(x, float)
+    return np.sum((x - x.mean()) ** 2) / len(x)
+
+
+def variance(x):
+    x = np.asarray(x, float)
+    return np.sum((x - x.mean()) ** 2) / (len(x) - 1)
+
+
+def zscore(x):
+    x = np.asarray(x, float)
+    return (x - x.mean()) / x.std(ddof=1)</pre></div>
+<h3>Explained with examples</h3><div class="card" data-s="dot product, norm, euclidean distanceeuclidean distance is the ordinary straight-line distance. in 2d it is pythagoras: for points (0,0) and (3,4) it is √(3²+4²) = 5. in more dimensions you do the same: square each difference, add, square-root."><h4><span class="num">M1</span>Dot product, norm, Euclidean distance</h4>
+<p>Euclidean distance is the ordinary straight-line distance. In 2D it is Pythagoras: for points (0,0) and (3,4) it is √(3²+4²) = 5. In more dimensions you do the same: square each difference, add, square-root.</p><div class="formula">euclid(a,b) = √( (a1−b1)² + (a2−b2)² + … )     norm(a) = √(a1² + a2² + …)     dot(a,b) = a1·b1 + a2·b2 + …</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np
+a = np.array([0, 0]); b = np.array([3, 4])
+print(&#x27;by hand :&#x27;, np.sqrt((0-3)**2 + (0-4)**2))
+print(&#x27;numpy   :&#x27;, np.linalg.norm(a - b))
+v = np.array([1, 2, 3]); w = np.array([4, 5, 6])
+print(&#x27;dot     :&#x27;, 1*4 + 2*5 + 3*6, np.dot(v, w))
+print(&#x27;norm v  :&#x27;, np.sqrt(1 + 4 + 9), np.linalg.norm(v))</pre></div>
+<div class="lbl">Output</div><pre class="out">by hand : 5.0
+numpy   : 5.0
+dot     : 32 32
+norm v  : 3.7416573867739413 3.7416573867739413</pre><div class="note">💡 np.linalg.norm already includes the square root. np.sqrt(np.linalg.norm(...)) is wrong (the bug in the tutorial).</div></div><div class="card" data-s="cosine similarityit measures the angle between two vectors, ignoring their length. 1 = same direction, 0 = perpendicular (unrelated), −1 = opposite. formula: dot product divided by the product of the lengths. the tutorial bug was that this fraction was upside down."><h4><span class="num">M2</span>Cosine similarity</h4>
+<p>It measures the ANGLE between two vectors, ignoring their length. 1 = same direction, 0 = perpendicular (unrelated), −1 = opposite. Formula: dot product divided by the product of the lengths. The tutorial bug was that this fraction was upside down.</p><div class="formula">cos(a,b) = (a·b) / (‖a‖ · ‖b‖)      cosine distance = 1 − cos</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np
+def cosine(a, b):
+    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+print(cosine([1, 0], [0, 1]))
+print(cosine([1, 1], [2, 2]))
+print(cosine([1, 0], [-1, 0]))
+v1 = np.array([15, 5, 7, 1, 1, 0, 0, 1]); v2 = np.array([1, 5, 7, 8, 8, 0, 0, 20])
+print(round(cosine(v1, v2), 4), round(np.linalg.norm(v1 - v2), 4))</pre></div>
+<div class="lbl">Output</div><pre class="out">0.0
+0.9999999999999998
+-1.0
+0.2929 25.593</pre><div class="note">💡 Euclidean cares about size. Cosine only cares about direction.</div></div><div class="card" data-s="mean, variance, standard deviationmean = average. variance = the average squared distance from the mean (how spread out the data is). standard deviation = √variance, in the same units as the data. sample version divides by n−1 instead of n."><h4><span class="num">M3</span>Mean, variance, standard deviation</h4>
+<p>Mean = average. Variance = the average squared distance from the mean (how spread out the data is). Standard deviation = √variance, in the same units as the data. Sample version divides by n−1 instead of n.</p><div class="formula">mean = Σx/n     variance = Σ(x−mean)² / (n−1)     std = √variance</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np
+x = np.array([2, 4, 4, 4, 5, 5, 7, 9])
+mean = x.sum() / len(x)
+var_pop = ((x - mean) ** 2).sum() / len(x)
+var_sam = ((x - mean) ** 2).sum() / (len(x) - 1)
+print(mean, var_pop, round(var_sam, 4))
+print(np.var(x), np.var(x, ddof=1), np.std(x), np.std(x, ddof=1))</pre></div>
+<div class="lbl">Output</div><pre class="out">5.0 4.0 4.5714
+4.0 4.571428571428571 2.0 2.138089935299395</pre><div class="note">💡 numpy defaults to n (ddof=0). pandas defaults to n−1.</div></div><div class="card" data-s="correlation and covariancecovariance: do two variables move together? correlation is covariance rescaled to −1…1 so you can compare. +1 perfect same direction, −1 opposite, 0 no linear relation."><h4><span class="num">M4</span>Correlation and covariance</h4>
+<p>Covariance: do two variables move together? Correlation is covariance rescaled to −1…1 so you can compare. +1 perfect same direction, −1 opposite, 0 no linear relation.</p><div class="formula">cov = Σ(x−x̄)(y−ȳ)/(n−1)     corr = cov / (std_x · std_y)</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np
+x = np.array([1, 2, 3, 4, 5]); y = np.array([2, 4, 5, 4, 5])
+cov = ((x - x.mean()) * (y - y.mean())).sum() / (len(x) - 1)
+corr = cov / (x.std(ddof=1) * y.std(ddof=1))
+print(round(cov, 3), round(corr, 3), round(np.corrcoef(x, y)[0, 1], 3))</pre></div>
+<div class="lbl">Output</div><pre class="out">1.5 0.775 0.775</pre></div><div class="card" data-s="z-scorehow many standard deviations a value is from the mean. above 2 or 3 in absolute value is unusual."><h4><span class="num">M5</span>Z-score</h4>
+<p>How many standard deviations a value is from the mean. Above 2 or 3 in absolute value is unusual.</p><div class="formula">z = (x − mean) / std</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np
+x = np.array([50, 55, 60, 65, 120])
+z = (x - x.mean()) / x.std(ddof=1)
+print(np.round(z, 2))</pre></div>
+<div class="lbl">Output</div><pre class="out">[-0.7  -0.53 -0.35 -0.18  1.75]</pre></div><div class="card" data-s="linear regression (best straight line)finds the line y = intercept + slope·x that is closest to the points (smallest squared errors). slope = how much y changes when x increases by 1. r² = share of the variation in y that the line explains (0 to 1)."><h4><span class="num">M6</span>Linear regression (best straight line)</h4>
+<p>Finds the line y = intercept + slope·x that is closest to the points (smallest squared errors). Slope = how much y changes when x increases by 1. R² = share of the variation in y that the line explains (0 to 1).</p><div class="formula">slope = cov(x,y)/var(x)     intercept = ȳ − slope·x̄     R² = 1 − SS_res/SS_tot</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np
+x = np.array([1, 2, 3, 4, 5]); y = np.array([2.1, 3.9, 6.2, 7.8, 10.1])
+slope = np.cov(x, y, ddof=1)[0, 1] / np.var(x, ddof=1)
+intercept = y.mean() - slope * x.mean()
+pred = intercept + slope * x
+r2 = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+print(round(slope, 3), round(intercept, 3), round(r2, 4), np.polyfit(x, y, 1))</pre></div>
+<div class="lbl">Output</div><pre class="out">1.99 0.05 0.9973 [1.99 0.05]</pre></div><div class="card" data-s="precision, recall, f1imagine a model that flags fraud. precision: of the cases i flagged, how many were truly fraud? recall: of all real fraud, how many did i catch? f1 combines both."><h4><span class="num">M7</span>Precision, recall, F1</h4>
+<p>Imagine a model that flags fraud. Precision: of the cases I flagged, how many were truly fraud? Recall: of all real fraud, how many did I catch? F1 combines both.</p><div class="formula">precision = TP/(TP+FP)    recall = TP/(TP+FN)    F1 = 2·P·R/(P+R)</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">tp, fp, fn, tn = 8, 2, 4, 86
+precision = tp / (tp + fp); recall = tp / (tp + fn)
+f1 = 2 * precision * recall / (precision + recall)
+print(precision, round(recall, 3), round(f1, 3), (tp + tn) / (tp + fp + fn + tn))</pre></div>
+<div class="lbl">Output</div><pre class="out">0.8 0.667 0.727 0.94</pre><div class="note">💡 Accuracy looks great (94%) even though the model misses a third of the fraud, which is why precision/recall matter on imbalanced data.</div></div><div class="card" data-s="returns, volatility, sharpe, drawdownreturn = percentage change in price. volatility = standard deviation of returns (risk), ×√252 to annualise because there are about 252 trading days a year. sharpe = return per unit of risk. max drawdown = worst peak-to-trough fall."><h4><span class="num">M8</span>Returns, volatility, Sharpe, drawdown</h4>
+<p>Return = percentage change in price. Volatility = standard deviation of returns (risk), ×√252 to annualise because there are about 252 trading days a year. Sharpe = return per unit of risk. Max drawdown = worst peak-to-trough fall.</p><div class="formula">r = P_t/P_{t−1} − 1     vol_annual = std·√252     Sharpe = mean/std·√252     drawdown = P/running_max − 1</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np
+p = np.array([100, 102, 101, 105, 103, 108, 104.0])
+r = p[1:] / p[:-1] - 1
+print(np.round(r, 4))
+print(&#x27;vol  :&#x27;, round(r.std(ddof=1) * np.sqrt(252), 3))
+print(&#x27;sharpe:&#x27;, round(r.mean() / r.std(ddof=1) * np.sqrt(252), 2))
+print(&#x27;max drawdown:&#x27;, round((p / np.maximum.accumulate(p) - 1).min(), 4))
+print(&#x27;CAGR over 3 years of 100 -&gt; 150:&#x27;, round((150 / 100) ** (1 / 3) - 1, 4))</pre></div>
+<div class="lbl">Output</div><pre class="out">[ 0.02   -0.0098  0.0396 -0.019   0.0485 -0.037 ]
+vol  : 0.543
+sharpe: 3.27
+max drawdown: -0.037
+CAGR over 3 years of 100 -&gt; 150: 0.1447</pre></div><div class="card" data-s="probability (bayes, expected value)bayes updates a belief with new evidence. example: a test is 99% accurate for a disease that 1% of people have. if you test positive, the chance you really have it is only about 50%, because most positives come from the many healthy people."><h4><span class="num">M9</span>Probability (Bayes, expected value)</h4>
+<p>Bayes updates a belief with new evidence. Example: a test is 99% accurate for a disease that 1% of people have. If you test positive, the chance you really have it is only about 50%, because most positives come from the many healthy people.</p><div class="formula">P(A|B) = P(B|A)·P(A) / P(B)     E[X] = Σ x·p(x)</div>
+<div class="lbl">Try it</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">p_d = 0.01; sens = 0.99; fpr = 0.01
+p_pos = sens * p_d + fpr * (1 - p_d)
+print(&#x27;P(disease | positive) =&#x27;, round(sens * p_d / p_pos, 3))
+print(&#x27;expected value of a die:&#x27;, sum(x * (1/6) for x in range(1, 7)))</pre></div>
+<div class="lbl">Output</div><pre class="out">P(disease | positive) = 0.5
+expected value of a die: 3.5</pre></div></section>
+<section id="strat"><h2>Strategy: organising and writing your answers</h2>
+<div class="note">The invite says the assessment is meant to show your <b>modelling process and way of thinking</b>, not just the final answer. Write every answer like a short, clean piece of analysis: clear, ordered, checked.</div>
+<h3>1. The 5-part skeleton (use it for every question)</h3>
+<div class="card"><ol class="steps"><li><b>Approach</b>: one or two lines saying what you will do and why.</li><li><b>Assumptions</b>: how you read ambiguous points (NULLs, ties, units, inclusive dates).</li><li><b>Solution</b>: clean code, meaningful names, short comments on the <i>why</i>.</li><li><b>Checks</b>: an edge case, a sanity check or a tiny test (<code>assert</code>, row counts, totals).</li><li><b>Takeaway and limits</b>: what the result says, and what you would do with more time.</li></ol></div>
+<h3>2. Template: SQL answer</h3><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">-- ======================================================================
+-- Q3 | Monthly revenue and month-over-month change
+-- ----------------------------------------------------------------------
+-- Approach
+--   1. Join order lines to products to obtain revenue per line.
+--   2. Aggregate to calendar months.
+--   3. Compute the change with LAG (the first month has no prior value).
+-- Assumptions
+--   - One order_product row = one unit sold (the schema has no quantity).
+--   - Months follow calendar boundaries; dates are ISO-formatted.
+-- Checks
+--   - Sum of monthly revenue equals total revenue (no row fan-out).
+-- ======================================================================
+WITH monthly AS (
+    SELECT strftime(&#x27;%Y-%m&#x27;, o.date) AS month,
+           SUM(p.price)              AS revenue
+    FROM purchase_order o
+    INNER JOIN order_product op ON op.order_id = o.order_id
+    INNER JOIN product p        ON p.product_id = op.product_id
+    GROUP BY strftime(&#x27;%Y-%m&#x27;, o.date)
+)
+SELECT month,
+       revenue,
+       revenue - LAG(revenue) OVER (ORDER BY month) AS change_vs_prev_month
+FROM monthly
+ORDER BY month;</pre></div>
+<h3>3. Template: Python function</h3><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def max_profit(prices):
+    &quot;&quot;&quot;Return the best profit from one buy followed by one sell.
+
+    Approach: single pass, tracking the lowest price seen so far and the
+    best profit achievable by selling today. O(n) time, O(1) memory.
+
+    Edge cases: empty input and non-increasing prices return 0.
+    &quot;&quot;&quot;
+    if not prices:
+        return 0
+    lowest, best = prices[0], 0
+    for p in prices[1:]:
+        best = max(best, p - lowest)     # profit if sold today
+        lowest = min(lowest, p)          # cheapest possible purchase so far
+    return best
+
+
+# Sanity checks
+assert max_profit([7, 1, 5, 3, 6, 4]) == 5
+assert max_profit([5, 4, 3]) == 0
+assert max_profit([]) == 0</pre></div>
+<h3>4. Template: pandas answer</h3><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code"># ---------------------------------------------------------------
+# Q5 | Revenue per customer (pandas)
+# Approach  : merge orders with products (left join), compute revenue,
+#             then aggregate per customer.
+# Assumption: qty is units; missing prices are excluded from revenue.
+# ---------------------------------------------------------------
+m = orders.merge(products, on=&#x27;product_id&#x27;, how=&#x27;left&#x27;, validate=&#x27;m:1&#x27;)
+assert len(m) == len(orders)                      # check: no row duplication
+
+m[&#x27;revenue&#x27;] = m[&#x27;qty&#x27;] * m[&#x27;price&#x27;]
+result = (m.groupby(&#x27;customer&#x27;, as_index=False)
+            .agg(revenue=(&#x27;revenue&#x27;, &#x27;sum&#x27;), nb_orders=(&#x27;order_id&#x27;, &#x27;nunique&#x27;))
+            .sort_values(&#x27;revenue&#x27;, ascending=False))
+print(result)
+
+# Takeaway: two customers generate most of the revenue.
+# Limitation: 1 product has no price, so its orders add 0 to revenue.</pre></div>
+<h3>5. Template: modelling / open-ended question</h3><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">&quot;&quot;&quot;
+Task: evaluate a signal for next-quarter revenue surprise.
+
+1. Data checks : shape, dtypes, missing values (3.1%), duplicates (0).
+2. Cleaning    : median-fill by sector; winsorise at 1%/99% (documented).
+3. Feature     : YoY growth of the alternative-data panel, lagged one month
+                 to reflect the real publication delay (no look-ahead).
+4. Validation  : time-ordered split; train 2019-2023, test 2024-2025.
+5. Baseline    : last year&#x27;s growth rate; the model must beat it out of sample.
+6. Result      : IC = 0.07 out of sample, stable in 4 of 5 sectors.
+7. Limitations : short history, possible crowding, costs not modelled.
+8. Next steps  : coverage checks per company; test decay beyond one month.
+&quot;&quot;&quot;</pre></div>
+<h3>6. Professional phrase bank</h3><table><tr><th>Moment</th><th>Phrases you can adapt</th></tr><tr><td><b>Opening a solution</b></td><td>“My approach is to …” · “I will proceed in three steps: …” · “Before coding, I clarify the assumptions: …”</td></tr><tr><td><b>Stating assumptions</b></td><td>“I assume that …” · “Where the specification is ambiguous, I have taken … to mean …” · “NULL values are treated as …”</td></tr><tr><td><b>Explaining a choice</b></td><td>“I chose X over Y because …” · “A window function avoids a self-join and keeps the query readable.” · “A set gives O(1) lookups, which keeps the solution linear.”</td></tr><tr><td><b>Handling edge cases</b></td><td>“Edge cases handled: empty input, a single element, ties and missing values.” · “If the list is empty, the function returns …”</td></tr><tr><td><b>Checking results</b></td><td>“As a sanity check, the monthly totals sum to the overall total.” · “Row counts before and after the join match, so no duplication occurred.”</td></tr><tr><td><b>Acknowledging limits</b></td><td>“A limitation is …” · “With more time I would …” · “This ignores transaction costs and liquidity.” · “The result is indicative rather than conclusive because the sample is small.”</td></tr><tr><td><b>Finance wording</b></td><td>“out-of-sample” · “look-ahead bias” · “survivorship bias” · “information coefficient” · “signal decay” · “risk-adjusted return” · “robust to outliers” · “statistically and economically significant”</td></tr><tr><td><b>Closing</b></td><td>“In summary, the signal shows …, but should be validated on a longer history.” · “Key takeaway: …”</td></tr></table>
+<h3>7. Writing style rules</h3><div class="card"><ul class="steps">
+<li>Answer first, justification second. Short sentences, active voice, no filler.</li>
+<li>Be precise with numbers and units: “revenue rose 12.4% month over month”, not “went up a lot”.</li>
+<li>Descriptive names: <code>monthly_revenue</code>, not <code>df2</code>. Consistent formatting (upper-case SQL keywords, one clause per line).</li>
+<li>Comments explain <i>why</i> (a decision), not <i>what</i> (the obvious).</li>
+<li>A neutral, confident tone: “I assume …”, “A limitation is …”. Avoid “I think maybe” or “sorry”.</li>
+<li>If something is uncertain, say exactly what is uncertain and how you would test it.</li></ul></div>
+<h3>8. Time plan</h3><div class="card"><ul class="steps">
+<li>First 5 minutes: read every question and bank the easy points first.</li>
+<li>Per question: 1 minute of planning comments, the code, then 1-2 minutes of checks.</li>
+<li>Last 5-10 minutes: re-read, fix names, add missing comments.</li>
+<li>Stuck for ~8 minutes? Write the approach in comments, submit a simple version, move on.</li></ul></div>
+<h3>9. Which tool for which question</h3><div class="card"><ul class="steps">
+<li>No match → LEFT JOIN + IS NULL, or NOT EXISTS. Per-group value beside each row → window function.</li>
+<li>One row per group → GROUP BY. Top N or latest per group → ROW_NUMBER / DENSE_RANK. Previous row → LAG.</li>
+<li>Pandas: GROUP BY → <code>groupby().agg()</code>; window → <code>transform</code>, <code>shift</code>, <code>rolling</code>; JOIN → <code>merge</code> and check the row count.</li>
+<li>Time series: sort by date, <code>shift(1)</code> signals before trading on them, split by time.</li></ul></div>
+<h3>10. Things to avoid</h3><div class="card"><ul class="steps"><li>Writing code with no comment at all: they want to see your reasoning.</li><li>Over-clever one-liners that you cannot explain.</li><li>Leaving a question blank: submit a correct simple version and note how you would improve it.</li><li>Using SELECT * or unclear aliases (a, b, x) for important columns.</li><li>Claiming certainty from small or noisy samples.</li><li>Long paragraphs: use short sentences, active voice and numbers.</li></ul></div>
+<h3>11. 60-second checklist before moving on</h3><div class="card"><ul class="steps">
+<li>Does the output match exactly the requested columns, order and names?</li><li>Did I test an empty / single / tied / NULL case?</li>
+<li>Do row counts make sense after joins?</li><li>Is there any look-ahead (future information)?</li><li>Are comments clear, typo-free and professional?</li></ul></div></section>
+<section id="qs"><h2>Likely questions (53)</h2><div class="note">Click a question to reveal the answer, and try to answer out loud first. These are new questions: none repeat the examples in the other tabs. They follow what candidates report for this role: SQL and pandas first, a general Python question (for example recursion), then brain teasers and statistics in the interview.
+<br><button class="mini" onclick="document.querySelectorAll('details.q').forEach(d=>d.open=true)">Open all</button> <button class="mini" onclick="document.querySelectorAll('details.q').forEach(d=>d.open=false)">Close all</button></div><h3>1. SQL on the sample schema (new, harder variants)</h3><details class="card q" data-s="which customers ordered in two consecutive calendar months? build a distinct customer-month table, then self-join it to itself shifted by one month. state how you define consecutive (calendar months, not 30 days)."><summary><span class="num">Q1</span>Which customers ordered in two consecutive calendar months?</summary><div class="ans">Build a distinct customer-month table, then self-join it to itself shifted by one month. State how you define consecutive (calendar months, not 30 days).<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">WITH m AS (
+    SELECT DISTINCT customer_id, strftime(&#x27;%Y-%m&#x27;, date) AS month
+    FROM purchase_order
+)
+SELECT DISTINCT a.customer_id
+FROM m a
+INNER JOIN m b
+        ON b.customer_id = a.customer_id
+       AND b.month = strftime(&#x27;%Y-%m&#x27;, date(a.month || &#x27;-01&#x27;, &#x27;+1 month&#x27;))
+ORDER BY a.customer_id;</pre></div><div class="lbl">Output</div><pre class="out"> customer_id
+           1
+           3</pre></div></details><details class="card q" data-s="compute the median price per category when the database has no median function. number the rows within each category and count them. the median is the average of the middle one or two rows: positions (n+1)/2 and (n+2)/2 with integer division."><summary><span class="num">Q2</span>Compute the median price per category when the database has no MEDIAN function.</summary><div class="ans">Number the rows within each category and count them. The median is the average of the middle one or two rows: positions (n+1)/2 and (n+2)/2 with integer division.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">WITH r AS (
+    SELECT product_category_id AS category_id, price,
+           ROW_NUMBER() OVER (PARTITION BY product_category_id ORDER BY price) AS rn,
+           COUNT(*)     OVER (PARTITION BY product_category_id)               AS n
+    FROM product
+)
+SELECT category_id, AVG(price) AS median_price
+FROM r
+WHERE rn IN ((n + 1) / 2, (n + 2) / 2)
+GROUP BY category_id;</pre></div><div class="lbl">Output</div><pre class="out"> category_id  median_price
+           1         699.0
+           2        1199.0
+           3          24.7</pre></div></details><details class="card q" data-s="what percentage of customers placed more than one order? count orders per customer in a subquery, then take a conditional average. decide whether the denominator is all customers or only those who ordered, and say which. here: customers who ordered at least once."><summary><span class="num">Q3</span>What percentage of customers placed more than one order?</summary><div class="ans">Count orders per customer in a subquery, then take a conditional average. Decide whether the denominator is all customers or only those who ordered, and say which. Here: customers who ordered at least once.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT ROUND(100.0 * SUM(CASE WHEN nb_orders &gt; 1 THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_repeat
+FROM (
+    SELECT customer_id, COUNT(*) AS nb_orders
+    FROM purchase_order
+    GROUP BY customer_id
+) t;</pre></div><div class="lbl">Output</div><pre class="out"> pct_repeat
+       75.0</pre></div></details><details class="card q" data-s="find orders that contain both product 1 and product 7. “both” across rows needs grouping by order and counting distinct matching products with having. two plain where conditions on the same row would return nothing."><summary><span class="num">Q4</span>Find orders that contain BOTH product 1 and product 7.</summary><div class="ans">“Both” across rows needs grouping by order and counting distinct matching products with HAVING. Two plain WHERE conditions on the same row would return nothing.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT order_id
+FROM order_product
+WHERE product_id IN (1, 7)
+GROUP BY order_id
+HAVING COUNT(DISTINCT product_id) = 2;</pre></div><div class="lbl">Output</div><pre class="out"> order_id
+        1
+        8</pre></div></details><details class="card q" data-s="average number of days between consecutive orders, per customer. lag gives the previous order date per customer. subtract dates (julianday in sqlite; datediff or date subtraction elsewhere). customers with one order have no gap and drop out of the average."><summary><span class="num">Q5</span>Average number of days between consecutive orders, per customer.</summary><div class="ans">LAG gives the previous order date per customer. Subtract dates (julianday in SQLite; DATEDIFF or date subtraction elsewhere). Customers with one order have no gap and drop out of the average.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT customer_id,
+       ROUND(AVG(gap_days), 1) AS avg_days_between_orders
+FROM (
+    SELECT customer_id,
+           julianday(date) - julianday(LAG(date) OVER (PARTITION BY customer_id ORDER BY date)) AS gap_days
+    FROM purchase_order
+) t
+WHERE gap_days IS NOT NULL
+GROUP BY customer_id;</pre></div><div class="lbl">Output</div><pre class="out"> customer_id  avg_days_between_orders
+           1                     36.0
+           2                     62.0
+           3                     15.5</pre></div></details><details class="card q" data-s="number of orders per city and per month, with months as columns. conditional aggregation (sum of case) is the portable way to pivot in sql."><summary><span class="num">Q6</span>Number of orders per city and per month, with months as columns.</summary><div class="ans">Conditional aggregation (SUM of CASE) is the portable way to pivot in SQL.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">SELECT c.city,
+       SUM(CASE WHEN strftime(&#x27;%m&#x27;, o.date) = &#x27;01&#x27; THEN 1 ELSE 0 END) AS jan,
+       SUM(CASE WHEN strftime(&#x27;%m&#x27;, o.date) = &#x27;02&#x27; THEN 1 ELSE 0 END) AS feb,
+       SUM(CASE WHEN strftime(&#x27;%m&#x27;, o.date) = &#x27;03&#x27; THEN 1 ELSE 0 END) AS mar
+FROM purchase_order o
+INNER JOIN customer c ON c.customer_id = o.customer_id
+GROUP BY c.city;</pre></div><div class="lbl">Output</div><pre class="out"> city  jan  feb  mar
+Cergy    1    0    1
+ Lyon    0    0    1
+Paris    1    3    1</pre></div></details><h3>2. Pandas (new situations)</h3><details class="card q" data-s="attach to each earnings event the latest price available on or before the event date. &lt;code&gt;pd.merge_asof&lt;/code&gt; does a time-aware “nearest previous” join. both tables must be sorted by the key. this is the standard fix for point-in-time joins."><summary><span class="num">Q7</span>Attach to each earnings event the latest price available on or before the event date.</summary><div class="ans"><code>pd.merge_asof</code> does a time-aware “nearest previous” join. Both tables must be sorted by the key. This is the standard fix for point-in-time joins.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import pandas as pd
+prices = pd.DataFrame({&#x27;date&#x27;: pd.to_datetime([&#x27;2026-01-02&#x27;, &#x27;2026-01-05&#x27;, &#x27;2026-01-06&#x27;, &#x27;2026-01-09&#x27;]),
+                       &#x27;px&#x27;: [100, 102, 101, 105]})
+events = pd.DataFrame({&#x27;event_date&#x27;: pd.to_datetime([&#x27;2026-01-04&#x27;, &#x27;2026-01-08&#x27;])})
+out = pd.merge_asof(events.sort_values(&#x27;event_date&#x27;), prices.sort_values(&#x27;date&#x27;),
+                    left_on=&#x27;event_date&#x27;, right_on=&#x27;date&#x27;, direction=&#x27;backward&#x27;)
+print(out)</pre></div><div class="lbl">Output</div><pre class="out">  event_date       date   px
+0 2026-01-04 2026-01-02  100
+1 2026-01-08 2026-01-06  101</pre></div></details><details class="card q" data-s="for each date, rank stocks by a signal and convert to a percentile (cross-sectional ranking). group by date, then rank within each date. cross-sectional ranks remove market-wide level shifts and outliers."><summary><span class="num">Q8</span>For each date, rank stocks by a signal and convert to a percentile (cross-sectional ranking).</summary><div class="ans">Group by date, then rank within each date. Cross-sectional ranks remove market-wide level shifts and outliers.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import pandas as pd
+df = pd.DataFrame({&#x27;date&#x27;: [&#x27;d1&#x27;]*3 + [&#x27;d2&#x27;]*3, &#x27;ticker&#x27;: list(&#x27;ABC&#x27;)*2,
+                   &#x27;signal&#x27;: [0.5, 1.5, -0.2, 10, 30, 20]})
+df[&#x27;pct_rank&#x27;] = df.groupby(&#x27;date&#x27;)[&#x27;signal&#x27;].rank(pct=True)
+print(df)</pre></div><div class="lbl">Output</div><pre class="out">  date ticker  signal  pct_rank
+0   d1      A     0.5  0.666667
+1   d1      B     1.5  1.000000
+2   d1      C    -0.2  0.333333
+3   d2      A    10.0  0.333333
+4   d2      B    30.0  1.000000
+5   d2      C    20.0  0.666667</pre></div></details><details class="card q" data-s="form 3 portfolios from a signal and compute the return spread between the top and the bottom. &lt;code&gt;pd.qcut&lt;/code&gt; cuts into equal-sized buckets. use the signal at t and the return at t+1 (already aligned in the data) and average per bucket."><summary><span class="num">Q9</span>Form 3 portfolios from a signal and compute the return spread between the top and the bottom.</summary><div class="ans"><code>pd.qcut</code> cuts into equal-sized buckets. Use the signal at t and the return at t+1 (already aligned in the data) and average per bucket.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np, pandas as pd
+rng = np.random.default_rng(1)
+d = pd.DataFrame({&#x27;signal&#x27;: rng.normal(size=300)})
+d[&#x27;next_ret&#x27;] = 0.01 * d[&#x27;signal&#x27;] + rng.normal(0, 0.02, 300)
+d[&#x27;bucket&#x27;] = pd.qcut(d[&#x27;signal&#x27;], 3, labels=[&#x27;low&#x27;, &#x27;mid&#x27;, &#x27;high&#x27;])
+res = d.groupby(&#x27;bucket&#x27;, observed=True)[&#x27;next_ret&#x27;].mean()
+print(res.round(4))
+print(&#x27;spread high-low:&#x27;, round(res[&#x27;high&#x27;] - res[&#x27;low&#x27;], 4))</pre></div><div class="lbl">Output</div><pre class="out">bucket
+low    -0.0131
+mid    -0.0015
+high    0.0124
+Name: next_ret, dtype: float64
+spread high-low: 0.0255</pre></div></details><details class="card q" data-s="daily data has gaps (weekends, holidays). reindex to business days and fill sensibly. &lt;code&gt;reindex&lt;/code&gt; creates the missing dates as nan. &lt;code&gt;ffill&lt;/code&gt; carries the last known value forward (never backward: that would use future information)."><summary><span class="num">Q10</span>Daily data has gaps (weekends, holidays). Reindex to business days and fill sensibly.</summary><div class="ans"><code>reindex</code> creates the missing dates as NaN. <code>ffill</code> carries the last known value forward (never backward: that would use future information).<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import pandas as pd
+s = pd.Series([100, 101, 103], index=pd.to_datetime([&#x27;2026-01-05&#x27;, &#x27;2026-01-06&#x27;, &#x27;2026-01-09&#x27;]))
+full = s.reindex(pd.bdate_range(&#x27;2026-01-05&#x27;, &#x27;2026-01-09&#x27;))
+print(full.to_frame(&#x27;raw&#x27;).assign(filled=full.ffill()))</pre></div><div class="lbl">Output</div><pre class="out">              raw  filled
+2026-01-05  100.0   100.0
+2026-01-06  101.0   101.0
+2026-01-07    NaN   101.0
+2026-01-08    NaN   101.0
+2026-01-09  103.0   103.0</pre></div></details><details class="card q" data-s="quarterly revenue per company: compute year-over-year growth. for quarterly data, yoy is a lag of 4 rows (sort by date first, within each company)."><summary><span class="num">Q11</span>Quarterly revenue per company: compute year-over-year growth.</summary><div class="ans">For quarterly data, YoY is a lag of 4 rows (sort by date first, within each company).<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import pandas as pd
+q_ = pd.DataFrame({&#x27;co&#x27;: [&#x27;X&#x27;]*6, &#x27;quarter&#x27;: pd.period_range(&#x27;2025Q1&#x27;, periods=6, freq=&#x27;Q&#x27;),
+                   &#x27;rev&#x27;: [100, 110, 120, 130, 115, 121]})
+q_[&#x27;yoy_pct&#x27;] = q_.groupby(&#x27;co&#x27;)[&#x27;rev&#x27;].pct_change(4) * 100
+print(q_)</pre></div><div class="lbl">Output</div><pre class="out">  co quarter  rev  yoy_pct
+0  X  2025Q1  100      NaN
+1  X  2025Q2  110      NaN
+2  X  2025Q3  120      NaN
+3  X  2025Q4  130      NaN
+4  X  2026Q1  115     15.0
+5  X  2026Q2  121     10.0</pre></div></details><details class="card q" data-s="a column holds comma-separated tags (&#x27;a,b&#x27;). count how often each tag appears. split into lists, &lt;code&gt;explode&lt;/code&gt; to one tag per row, then &lt;code&gt;value_counts&lt;/code&gt;."><summary><span class="num">Q12</span>A column holds comma-separated tags (&#x27;a,b&#x27;). Count how often each tag appears.</summary><div class="ans">Split into lists, <code>explode</code> to one tag per row, then <code>value_counts</code>.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import pandas as pd
+s = pd.Series([&#x27;a,b&#x27;, &#x27;b&#x27;, &#x27;a,c,b&#x27;])
+print(s.str.split(&#x27;,&#x27;).explode().value_counts())</pre></div><div class="lbl">Output</div><pre class="out">b    3
+a    2
+c    1
+Name: count, dtype: int64</pre></div></details><details class="card q" data-s="rolling 5-day annualised volatility of returns. rolling standard deviation of returns times √252. the first window−1 values are nan by construction."><summary><span class="num">Q13</span>Rolling 5-day annualised volatility of returns.</summary><div class="ans">Rolling standard deviation of returns times √252. The first window−1 values are NaN by construction.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np, pandas as pd
+r = pd.Series([0.01, -0.02, 0.015, 0.003, -0.007, 0.011, 0.004])
+print((r.rolling(5).std() * np.sqrt(252)).round(3).tolist())</pre></div><div class="lbl">Output</div><pre class="out">[nan, nan, nan, nan, 0.222, 0.225, 0.134]</pre></div></details><details class="card q" data-s="find ids that appear several times with conflicting values (data-quality check). group by the key and count distinct values. report them rather than silently dropping."><summary><span class="num">Q14</span>Find IDs that appear several times with conflicting values (data-quality check).</summary><div class="ans">Group by the key and count distinct values. Report them rather than silently dropping.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import pandas as pd
+d = pd.DataFrame({&#x27;id&#x27;: [1, 1, 2, 3, 3], &#x27;sector&#x27;: [&#x27;Tech&#x27;, &#x27;Health&#x27;, &#x27;Tech&#x27;, &#x27;Energy&#x27;, &#x27;Energy&#x27;]})
+n = d.groupby(&#x27;id&#x27;)[&#x27;sector&#x27;].nunique()
+print(n[n &gt; 1])</pre></div><div class="lbl">Output</div><pre class="out">id
+1    2
+Name: sector, dtype: int64</pre></div></details><details class="card q" data-s="winsorise a feature within each sector (cap at the 5th and 95th percentile of its own sector). use groupby + transform with clip so each sector is capped by its own distribution."><summary><span class="num">Q15</span>Winsorise a feature within each sector (cap at the 5th and 95th percentile of its own sector).</summary><div class="ans">Use groupby + transform with clip so each sector is capped by its own distribution.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import pandas as pd
+d = pd.DataFrame({&#x27;sector&#x27;: [&#x27;A&#x27;]*5 + [&#x27;B&#x27;]*5, &#x27;x&#x27;: [1, 2, 3, 4, 100, 10, 11, 12, 13, -50]})
+lo = d.groupby(&#x27;sector&#x27;)[&#x27;x&#x27;].transform(lambda s: s.quantile(0.05))
+hi = d.groupby(&#x27;sector&#x27;)[&#x27;x&#x27;].transform(lambda s: s.quantile(0.95))
+d[&#x27;x_w&#x27;] = d[&#x27;x&#x27;].clip(lo, hi)
+print(d)</pre></div><div class="lbl">Output</div><pre class="out">  sector    x   x_w
+0      A    1   1.2
+1      A    2   2.0
+2      A    3   3.0
+3      A    4   4.0
+4      A  100  80.8
+5      B   10  10.0
+6      B   11  11.0
+7      B   12  12.0
+8      B   13  12.8
+9      B  -50 -38.0</pre></div></details><details class="card q" data-s="convert daily prices to weekly ohlc bars. &lt;code&gt;resample(&#x27;w&#x27;)&lt;/code&gt; with an aggregation dictionary: first, max, min, last."><summary><span class="num">Q16</span>Convert daily prices to weekly OHLC bars.</summary><div class="ans"><code>resample('W')</code> with an aggregation dictionary: first, max, min, last.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import numpy as np, pandas as pd
+px = pd.Series(np.arange(100, 110, dtype=float), index=pd.bdate_range(&#x27;2026-01-05&#x27;, periods=10))
+print(px.resample(&#x27;W&#x27;).agg([&#x27;first&#x27;, &#x27;max&#x27;, &#x27;min&#x27;, &#x27;last&#x27;]))</pre></div><div class="lbl">Output</div><pre class="out">            first    max    min   last
+2026-01-11  100.0  104.0  100.0  104.0
+2026-01-18  105.0  109.0  105.0  109.0</pre></div></details><h3>3. Python coding (new)</h3><details class="card q" data-s="merge overlapping intervals. sort by start, then extend the last interval when the next one overlaps. treat touching intervals as overlapping and say so."><summary><span class="num">Q17</span>Merge overlapping intervals.</summary><div class="ans">Sort by start, then extend the last interval when the next one overlaps. Treat touching intervals as overlapping and say so.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def merge(intervals):
+    out = []
+    for start, end in sorted(intervals):
+        if out and start &lt;= out[-1][1]:
+            out[-1][1] = max(out[-1][1], end)
+        else:
+            out.append([start, end])
+    return out
+
+print(merge([[8, 10], [1, 3], [2, 6], [15, 18], [6, 7]]), merge([]))</pre></div><div class="lbl">Output</div><pre class="out">[[1, 7], [8, 10], [15, 18]] []</pre></div></details><details class="card q" data-s="length of the longest substring without repeating characters. sliding window with a dictionary of last positions: move the left edge past a repeated character. o(n)."><summary><span class="num">Q18</span>Length of the longest substring without repeating characters.</summary><div class="ans">Sliding window with a dictionary of last positions: move the left edge past a repeated character. O(n).<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def longest_unique(s):
+    last, left, best = {}, 0, 0
+    for i, ch in enumerate(s):
+        if ch in last and last[ch] &gt;= left:
+            left = last[ch] + 1
+        last[ch] = i
+        best = max(best, i - left + 1)
+    return best
+
+print(longest_unique(&#x27;abcabcbb&#x27;), longest_unique(&#x27;bbbb&#x27;), longest_unique(&#x27;&#x27;))</pre></div><div class="lbl">Output</div><pre class="out">3 1 0</pre></div></details><details class="card q" data-s="binary search: return the index of a target in a sorted list, or -1. halve the search range each step: o(log n). the classic bugs are the loop condition and off-by-one on the bounds."><summary><span class="num">Q19</span>Binary search: return the index of a target in a sorted list, or -1.</summary><div class="ans">Halve the search range each step: O(log n). The classic bugs are the loop condition and off-by-one on the bounds.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def binary_search(a, target):
+    lo, hi = 0, len(a) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+print(binary_search([1, 3, 5, 7, 9], 7), binary_search([1, 3, 5], 4), binary_search([], 1))</pre></div><div class="lbl">Output</div><pre class="out">3 -1 -1</pre></div></details><details class="card q" data-s="remove duplicates from a list but keep the original order. a set remembers what you have seen; a list keeps the order."><summary><span class="num">Q20</span>Remove duplicates from a list but keep the original order.</summary><div class="ans">A set remembers what you have seen; a list keeps the order.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def dedupe(items):
+    seen, out = set(), []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+print(dedupe([3, 1, 3, 2, 1]), list(dict.fromkeys([3, 1, 3, 2, 1])))</pre></div><div class="lbl">Output</div><pre class="out">[3, 1, 2] [3, 1, 2]</pre></div></details><details class="card q" data-s="compute the maximum drawdown with a plain loop (no libraries). track the running peak and the worst fall from it. o(n)."><summary><span class="num">Q21</span>Compute the maximum drawdown with a plain loop (no libraries).</summary><div class="ans">Track the running peak and the worst fall from it. O(n).<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def max_drawdown(prices):
+    peak, worst = prices[0], 0.0
+    for p in prices:
+        peak = max(peak, p)
+        worst = min(worst, p / peak - 1)
+    return worst
+
+print(round(max_drawdown([100, 120, 90, 110, 80, 130]), 4))</pre></div><div class="lbl">Output</div><pre class="out">-0.3333</pre></div></details><details class="card q" data-s="fit a simple linear regression without libraries. closed form: slope = σ(x−x̄)(y−ȳ) / σ(x−x̄)², intercept = ȳ − slope·x̄."><summary><span class="num">Q22</span>Fit a simple linear regression without libraries.</summary><div class="ans">Closed form: slope = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)², intercept = ȳ − slope·x̄.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">def fit_line(x, y):
+    n = len(x)
+    mx, my = sum(x) / n, sum(y) / n
+    slope = sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x)
+    return slope, my - slope * mx
+
+print(fit_line([1, 2, 3, 4], [2, 4, 6, 8.5]))</pre></div><div class="lbl">Output</div><pre class="out">(2.15, -0.25)</pre></div></details><details class="card q" data-s="design a small portfolio class with buy, sell and value methods. show clean structure and validation: you cannot sell more than you own."><summary><span class="num">Q23</span>Design a small Portfolio class with buy, sell and value methods.</summary><div class="ans">Show clean structure and validation: you cannot sell more than you own.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">class Portfolio:
+    def __init__(self):
+        self.shares = {}
+
+    def buy(self, ticker, n):
+        self.shares[ticker] = self.shares.get(ticker, 0) + n
+
+    def sell(self, ticker, n):
+        if self.shares.get(ticker, 0) &lt; n:
+            raise ValueError(&#x27;not enough shares&#x27;)
+        self.shares[ticker] -= n
+
+    def value(self, prices):
+        return sum(n * prices[t] for t, n in self.shares.items())
+
+p = Portfolio(); p.buy(&#x27;AAA&#x27;, 10); p.sell(&#x27;AAA&#x27;, 4)
+print(p.shares, p.value({&#x27;AAA&#x27;: 12.5}))</pre></div><div class="lbl">Output</div><pre class="out">{&#x27;AAA&#x27;: 6} 75.0</pre></div></details><h3>4. Statistics and modelling (new)</h3><details class="card q" data-s="what is multicollinearity, why is it a problem, and how do you detect it? features that are strongly correlated with each other. coefficients become unstable and hard to interpret even though predictions can stay fine. detect with the correlation matrix and the variance inflation factor (vif above about 5 to 10 is a warning). fix by dropping or combining features, or using ridge or pca."><summary><span class="num">Q24</span>What is multicollinearity, why is it a problem, and how do you detect it?</summary><div class="ans">Features that are strongly correlated with each other. Coefficients become unstable and hard to interpret even though predictions can stay fine. Detect with the correlation matrix and the variance inflation factor (VIF above about 5 to 10 is a warning). Fix by dropping or combining features, or using Ridge or PCA.</div></details><details class="card q" data-s="what is heteroskedasticity and what do you do about it? the variance of the errors changes with the level of a variable (common with financial data). ols coefficients stay unbiased but standard errors are wrong. detect with residual plots or a breusch-pagan test; use robust (heteroskedasticity-consistent) standard errors or transform the data (for example log)."><summary><span class="num">Q25</span>What is heteroskedasticity and what do you do about it?</summary><div class="ans">The variance of the errors changes with the level of a variable (common with financial data). OLS coefficients stay unbiased but standard errors are wrong. Detect with residual plots or a Breusch-Pagan test; use robust (heteroskedasticity-consistent) standard errors or transform the data (for example log).</div></details><details class="card q" data-s="why model returns instead of prices? what is stationarity? prices trend and have changing mean, so statistical relationships can be spurious. returns are closer to stationary: their mean and variance are roughly stable over time. regressing one trending series on another often gives a high r² with no real relationship (spurious regression)."><summary><span class="num">Q26</span>Why model returns instead of prices? What is stationarity?</summary><div class="ans">Prices trend and have changing mean, so statistical relationships can be spurious. Returns are closer to stationary: their mean and variance are roughly stable over time. Regressing one trending series on another often gives a high R² with no real relationship (spurious regression).</div></details><details class="card q" data-s="a model has r² = 0.95. is it good? not necessarily. check out-of-sample performance, leakage (does a feature contain the target?), spurious trends, and overfitting. r² never decreases when features are added, so use adjusted r² or validation error."><summary><span class="num">Q27</span>A model has R² = 0.95. Is it good?</summary><div class="ans">Not necessarily. Check out-of-sample performance, leakage (does a feature contain the target?), spurious trends, and overfitting. R² never decreases when features are added, so use adjusted R² or validation error.</div></details><details class="card q" data-s="paired versus independent t-test: when do you use each? paired: the same units measured twice (before/after, same company two periods): test the mean of the differences. independent: two separate groups. choosing correctly matters because pairing removes between-unit variation and gives more power."><summary><span class="num">Q28</span>Paired versus independent t-test: when do you use each?</summary><div class="ans">Paired: the same units measured twice (before/after, same company two periods): test the mean of the differences. Independent: two separate groups. Choosing correctly matters because pairing removes between-unit variation and gives more power.</div></details><details class="card q" data-s="momentum versus mean reversion: how would you tell which one a series shows? look at autocorrelation of returns: positive suggests momentum, negative suggests reversal. test over different horizons (reversal short-term, momentum medium-term is a common pattern in equities), and check significance and stability out of sample."><summary><span class="num">Q29</span>Momentum versus mean reversion: how would you tell which one a series shows?</summary><div class="ans">Look at autocorrelation of returns: positive suggests momentum, negative suggests reversal. Test over different horizons (reversal short-term, momentum medium-term is a common pattern in equities), and check significance and stability out of sample.</div></details><details class="card q" data-s="how do you combine several signals into one? standardise each (cross-sectional z-score or rank), check the correlation between them, then weight equally, by inverse volatility, or with a regularised regression. evaluate the combination out of sample; correlated signals add less than they appear to."><summary><span class="num">Q30</span>How do you combine several signals into one?</summary><div class="ans">Standardise each (cross-sectional z-score or rank), check the correlation between them, then weight equally, by inverse volatility, or with a regularised regression. Evaluate the combination out of sample; correlated signals add less than they appear to.</div></details><details class="card q" data-s="how would you choose which features to keep? start with economic logic, remove near-duplicates and constant columns, then use regularisation (lasso), tree-based importance or permutation importance, validated on held-out time periods. beware selecting features on the full sample (leakage)."><summary><span class="num">Q31</span>How would you choose which features to keep?</summary><div class="ans">Start with economic logic, remove near-duplicates and constant columns, then use regularisation (Lasso), tree-based importance or permutation importance, validated on held-out time periods. Beware selecting features on the full sample (leakage).</div></details><details class="card q" data-s="what is the information ratio and how does it differ from sharpe? information ratio = mean active return (versus a benchmark) divided by tracking error (std of active return). sharpe compares with the risk-free rate; the information ratio compares with a benchmark."><summary><span class="num">Q32</span>What is the information ratio and how does it differ from Sharpe?</summary><div class="ans">Information ratio = mean active return (versus a benchmark) divided by tracking error (std of active return). Sharpe compares with the risk-free rate; the information ratio compares with a benchmark.</div></details><details class="card q" data-s="what is a good way to evaluate a forecast of a company metric? use error measures such as mape or rmse on a rolling out-of-sample basis, compare with simple baselines (last year&#x27;s value, seasonal naive, consensus), and check bias (are errors systematically positive?)."><summary><span class="num">Q33</span>What is a good way to evaluate a forecast of a company metric?</summary><div class="ans">Use error measures such as MAPE or RMSE on a rolling out-of-sample basis, compare with simple baselines (last year's value, seasonal naive, consensus), and check bias (are errors systematically positive?).</div></details><h3>5. Data, markets and the role (new)</h3><details class="card q" data-s="what is point-in-time data and why does it matter? fundamental figures are reported weeks after the period ends and are often restated. point-in-time data records what was known on each date. using the final restated number for a past date introduces look-ahead bias and makes a back-test look better than reality."><summary><span class="num">Q34</span>What is point-in-time data and why does it matter?</summary><div class="ans">Fundamental figures are reported weeks after the period ends and are often restated. Point-in-time data records what was known on each date. Using the final restated number for a past date introduces look-ahead bias and makes a back-test look better than reality.</div></details><details class="card q" data-s="a company reports a one-off gain that distorts earnings. how do you handle it? identify it (footnotes, filings), compute an adjusted metric that excludes it, show both numbers, and test whether the signal is robust with and without the adjustment. document the choice."><summary><span class="num">Q35</span>A company reports a one-off gain that distorts earnings. How do you handle it?</summary><div class="ans">Identify it (footnotes, filings), compute an adjusted metric that excludes it, show both numbers, and test whether the signal is robust with and without the adjustment. Document the choice.</div></details><details class="card q" data-s="how do you remove seasonality from monthly or quarterly company data? compare with the same period last year (yoy), use a moving average over a full seasonal cycle, or apply seasonal decomposition. yoy is simple and robust, and it is the usual choice for company data."><summary><span class="num">Q36</span>How do you remove seasonality from monthly or quarterly company data?</summary><div class="ans">Compare with the same period last year (YoY), use a moving average over a full seasonal cycle, or apply seasonal decomposition. YoY is simple and robust, and it is the usual choice for company data.</div></details><details class="card q" data-s="two data sources disagree on the same company&#x27;s revenue. what do you do? measure the gap, check definitions (currency, fiscal calendar, segments, restatements), trace to a primary source (filings), choose a reference with a written rule, and flag the unresolved differences instead of hiding them."><summary><span class="num">Q37</span>Two data sources disagree on the same company&#x27;s revenue. What do you do?</summary><div class="ans">Measure the gap, check definitions (currency, fiscal calendar, segments, restatements), trace to a primary source (filings), choose a reference with a written rule, and flag the unresolved differences instead of hiding them.</div></details><details class="card q" data-s="your signal worked in the back-test but not live. what are the likely causes? look-ahead or point-in-time errors, overfitting from many trials, ignored transaction costs and capacity, data revisions, regime change, or crowding. diagnose by re-running with strict timestamps and a clean out-of-sample period."><summary><span class="num">Q38</span>Your signal worked in the back-test but not live. What are the likely causes?</summary><div class="ans">Look-ahead or point-in-time errors, overfitting from many trials, ignored transaction costs and capacity, data revisions, regime change, or crowding. Diagnose by re-running with strict timestamps and a clean out-of-sample period.</div></details><details class="card q" data-s="how would you pitch a stock in two minutes? structure: 1) one-sentence thesis, 2) what the market misses (variant view), 3) key drivers with numbers, 4) valuation versus peers or history, 5) risks and what would prove you wrong, 6) catalysts and timing."><summary><span class="num">Q39</span>How would you pitch a stock in two minutes?</summary><div class="ans">Structure: 1) one-sentence thesis, 2) what the market misses (variant view), 3) key drivers with numbers, 4) valuation versus peers or history, 5) risks and what would prove you wrong, 6) catalysts and timing.</div></details><details class="card q" data-s="a portfolio manager&#x27;s intuition conflicts with what the data shows. what do you do? check my own work first (data quality, timing, definitions), present the evidence simply with uncertainty, ask what the pm sees that the data cannot, and propose a test that could settle it. stay factual and respectful."><summary><span class="num">Q40</span>A portfolio manager&#x27;s intuition conflicts with what the data shows. What do you do?</summary><div class="ans">Check my own work first (data quality, timing, definitions), present the evidence simply with uncertainty, ask what the PM sees that the data cannot, and propose a test that could settle it. Stay factual and respectful.</div></details><details class="card q" data-s="how do you explain a model to a non-technical colleague? lead with the conclusion and what decision it supports, use one simple chart or analogy, give the main drivers in plain language, then state how confident you are and what could be wrong."><summary><span class="num">Q41</span>How do you explain a model to a non-technical colleague?</summary><div class="ans">Lead with the conclusion and what decision it supports, use one simple chart or analogy, give the main drivers in plain language, then state how confident you are and what could be wrong.</div></details><h3>6. Brain teasers (new)</h3><details class="card q" data-s="100 doors, all closed. pass 1 toggles every door, pass 2 every 2nd door, … pass 100 the 100th. which doors are open? a door is toggled once per divisor. only perfect squares have an odd number of divisors, so doors 1, 4, 9, …, 100 are open: &lt;b&gt;10 doors&lt;/b&gt;."><summary><span class="num">Q42</span>100 doors, all closed. Pass 1 toggles every door, pass 2 every 2nd door, … pass 100 the 100th. Which doors are open?</summary><div class="ans">A door is toggled once per divisor. Only perfect squares have an odd number of divisors, so doors 1, 4, 9, …, 100 are open: <b>10 doors</b>.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">open_doors = [d for d in range(1, 101) if sum(1 for k in range(1, d + 1) if d % k == 0) % 2 == 1]
+print(open_doors, len(open_doors))</pre></div><div class="lbl">Output</div><pre class="out">[1, 4, 9, 16, 25, 36, 49, 64, 81, 100] 10</pre></div></details><details class="card q" data-s="two eggs, a 100-storey building. minimum number of drops, in the worst case, to find the highest safe floor? drop the first egg at 14, then 27, 39, … (steps decreasing by 1). if it breaks, step up one floor at a time with the second egg. smallest n with n(n+1)/2 ≥ 100 is &lt;b&gt;14&lt;/b&gt;."><summary><span class="num">Q43</span>Two eggs, a 100-storey building. Minimum number of drops, in the worst case, to find the highest safe floor?</summary><div class="ans">Drop the first egg at 14, then 27, 39, … (steps decreasing by 1). If it breaks, step up one floor at a time with the second egg. Smallest n with n(n+1)/2 ≥ 100 is <b>14</b>.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">n = 1
+while n * (n + 1) // 2 &lt; 100:
+    n += 1
+print(n)</pre></div><div class="lbl">Output</div><pre class="out">14</pre></div></details><details class="card q" data-s="how many random draws (with replacement) do you need on average to collect all 6 faces of a die? coupon collector: e = 6·(1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = &lt;b&gt;14.7&lt;/b&gt;."><summary><span class="num">Q44</span>How many random draws (with replacement) do you need on average to collect all 6 faces of a die?</summary><div class="ans">Coupon collector: E = 6·(1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = <b>14.7</b>.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">print(round(6 * sum(1 / k for k in range(1, 7)), 2))</pre></div><div class="lbl">Output</div><pre class="out">14.7</pre></div></details><details class="card q" data-s="nine balls, one is heavier. using a balance scale, find it in two weighings. weigh 3 against 3. if they balance, the heavy one is in the remaining 3; otherwise it is in the heavier group. then weigh 1 against 1 from that group of 3: heavier ball, or the third one if balanced."><summary><span class="num">Q45</span>Nine balls, one is heavier. Using a balance scale, find it in two weighings.</summary><div class="ans">Weigh 3 against 3. If they balance, the heavy one is in the remaining 3; otherwise it is in the heavier group. Then weigh 1 against 1 from that group of 3: heavier ball, or the third one if balanced.</div></details><details class="card q" data-s="expected position of the first ace in a shuffled 52-card deck? the 4 aces split the other 48 cards into 5 gaps with equal expected size 48/5 = 9.6, so the first ace is on average at 9.6 + 1 = &lt;b&gt;10.6&lt;/b&gt;."><summary><span class="num">Q46</span>Expected position of the first ace in a shuffled 52-card deck?</summary><div class="ans">The 4 aces split the other 48 cards into 5 gaps with equal expected size 48/5 = 9.6, so the first ace is on average at 9.6 + 1 = <b>10.6</b>.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import random
+random.seed(0)
+deck = [1]*4 + [0]*48
+tot = 0
+for _ in range(100000):
+    random.shuffle(deck)
+    tot += deck.index(1) + 1
+print(round(tot / 100000, 2))</pre></div><div class="lbl">Output</div><pre class="out">10.59</pre></div></details><details class="card q" data-s="three random points on a circle. probability that they all lie in the same semicircle? &lt;b&gt;3/4&lt;/b&gt;. fix one point; each other point &#x27;wins&#x27; the semicircle starting at it with probability 1/4, and the three events are disjoint: 3 × 1/4."><summary><span class="num">Q47</span>Three random points on a circle. Probability that they all lie in the same semicircle?</summary><div class="ans"><b>3/4</b>. Fix one point; each other point 'wins' the semicircle starting at it with probability 1/4, and the three events are disjoint: 3 × 1/4.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import random, math
+random.seed(0)
+hits = 0
+N = 100000
+for _ in range(N):
+    a = sorted(random.random() for _ in range(3))
+    gaps = [a[1]-a[0], a[2]-a[1], 1 - a[2] + a[0]]
+    hits += max(gaps) &gt; 0.5
+print(round(hits / N, 3))</pre></div><div class="lbl">Output</div><pre class="out">0.75</pre></div></details><details class="card q" data-s="break a stick at two random points. probability that the three pieces form a triangle? all three pieces must be shorter than 1/2. the answer is &lt;b&gt;1/4&lt;/b&gt;."><summary><span class="num">Q48</span>Break a stick at two random points. Probability that the three pieces form a triangle?</summary><div class="ans">All three pieces must be shorter than 1/2. The answer is <b>1/4</b>.<div class="lbl">Code</div><div class="codewrap"><button class="copy" onclick="cp(this)">Copy</button><pre class="code">import random
+random.seed(0)
+N = 200000; ok = 0
+for _ in range(N):
+    u, v = sorted((random.random(), random.random()))
+    ok += max(u, v - u, 1 - v) &lt; 0.5
+print(round(ok / N, 3))</pre></div><div class="lbl">Output</div><pre class="out">0.248</pre></div></details><details class="card q" data-s="in a room of n people everyone shakes hands once with everyone else. how many handshakes? n(n−1)/2, the number of pairs. for 10 people: 45."><summary><span class="num">Q49</span>In a room of n people everyone shakes hands once with everyone else. How many handshakes?</summary><div class="ans">n(n−1)/2, the number of pairs. For 10 people: 45.</div></details><h3>7. Behavioural and communication (new)</h3><details class="card q" data-s="walk me through your cv in two minutes. present-past-future in order: who you are now (business and technology program), two or three proof points (ai club leadership, robotics judging and competitions, web projects), and why this role is the natural next step. end with a sentence about what you want to learn from the team."><summary><span class="num">Q50</span>Walk me through your CV in two minutes.</summary><div class="ans">Present-past-future in order: who you are now (business and technology program), two or three proof points (AI club leadership, robotics judging and competitions, web projects), and why this role is the natural next step. End with a sentence about what you want to learn from the team.</div></details><details class="card q" data-s="how do you prioritise when several deadlines collide? state the method: list deliverables, rank by impact and deadline, agree trade-offs early with the people involved, and protect time for the critical task. give a concrete example from your student organisations."><summary><span class="num">Q51</span>How do you prioritise when several deadlines collide?</summary><div class="ans">State the method: list deliverables, rank by impact and deadline, agree trade-offs early with the people involved, and protect time for the critical task. Give a concrete example from your student organisations.</div></details><details class="card q" data-s="how do you keep up with markets and companies? name specific habits (regular sources, a watchlist, a short weekly note) and one recent idea you followed up with data. specific beats generic."><summary><span class="num">Q52</span>How do you keep up with markets and companies?</summary><div class="ans">Name specific habits (regular sources, a watchlist, a short weekly note) and one recent idea you followed up with data. Specific beats generic.</div></details><details class="card q" data-s="tell me about a time you disagreed with a teammate. use s-t-a-r-r: situation, task, action (listen, bring data, propose a test), result, reflection. show that you separate the person from the problem."><summary><span class="num">Q53</span>Tell me about a time you disagreed with a teammate.</summary><div class="ans">Use S-T-A-R-R: situation, task, action (listen, bring data, propose a test), result, reflection. Show that you separate the person from the problem.</div></details></section></main>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));window.scrollTo(0,0)});
+function cp(b){navigator.clipboard.writeText(b.nextElementSibling.innerText);const t=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=t,1200)}
+document.getElementById('search').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('.card,.frow').forEach(c=>c.classList.toggle('hidden',!!v&&!(c.dataset.s||'').includes(v)))};
+</script></body></html>
